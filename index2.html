@@ -1,0 +1,445 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Form</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:"Segoe UI", sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#000000;
+      padding:20px;
+      overflow-x:hidden;
+    }
+
+    .container{
+
+      width:100%;
+      max-width:420px;
+      background:#0f0f0f;
+      border:1px solid #2a2a2a;
+      border-radius:22px;
+      padding:35px 28px;
+      box-shadow:
+      0 0 25px rgba(255,255,255,0.05),
+      0 0 50px rgba(255,255,255,0.02);
+
+      animation:fadeIn 0.7s ease;
+    }
+
+    @keyframes fadeIn{
+
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+    .heading{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .heading h1{
+      color:white;
+      font-size:30px;
+      margin-bottom:8px;
+      letter-spacing:1px;
+    }
+
+    .heading p{
+      color:#888;
+      font-size:14px;
+    }
+
+    .form-group{
+      margin-bottom:22px;
+    }
+
+    label{
+      display:block;
+      color:#ddd;
+      margin-bottom:8px;
+      font-size:14px;
+      font-weight:500;
+    }
+
+    input,
+    select{
+
+      width:100%;
+      padding:15px;
+      border-radius:12px;
+      border:1px solid #333;
+      outline:none;
+      background:#171717;
+      color:white;
+      font-size:15px;
+      transition:0.3s;
+    }
+
+    input::placeholder{
+      color:#666;
+    }
+
+    input:focus,
+    select:focus{
+
+      border-color:white;
+
+      box-shadow:
+      0 0 12px rgba(255,255,255,0.12);
+
+    }
+
+    button{
+
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:14px;
+      background:yellow;
+      color:black;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+
+    }
+
+    button:hover{
+      transform:scale(1.02);
+      opacity:0.92;
+    }
+
+    .success{
+
+      margin-top:18px;
+      text-align:center;
+      color:lime;
+      display:none;
+      font-size:14px;
+
+    }
+
+    @media(max-width:500px){
+
+      .container{
+        padding:28px 20px;
+      }
+
+      .heading h1{
+        font-size:25px;
+      }
+
+      input,
+      select,
+      button{
+        font-size:14px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="heading">
+      <h1>Enter Details</h1>
+      <p>Fill your rank and category</p>
+    </div>
+
+    <form id="studentForm">
+
+      <div class="form-group">
+        <label>Rank</label>
+
+        <input
+        type="number"
+        id="rank"
+        placeholder="Enter your rank"
+        required>
+      </div>
+
+      <div class="form-group">
+
+        <label>Category</label>
+
+        <select id="category" required>
+
+          <option value="" disabled selected>
+            Select Category
+          </option>
+
+          <option value="General">General</option>
+          <option value="EWS">EWS</option>
+          <option value="OBC">OBC</option>
+          <option value="SC">SC</option>
+          <option value="ST">ST</option>
+
+        </select>
+
+      </div>
+
+
+
+
+      
+<div class="form-group">
+
+  <label>College Class</label>
+
+  <select id="collegeClass" required>
+
+    <option value="ALL">
+      All Colleges
+    </option>
+
+    <option value="IIT">
+     IIT
+    </option>
+
+    <option value="NIT">
+      NIT
+    </option>
+
+
+    <option value="GFTI">
+      GFTI
+    </option>
+
+    <option value="STATE">
+      State colleges
+    </option>
+    
+    <option value="IIIT">
+      IIIT
+    </option>
+    
+    <option value="PRIVATE">
+      Private
+    </option>
+
+  </select>
+
+</div>
+
+      <div class="form-group">
+
+  <label>Colleg State</label>
+
+  <select id="collegeState" required>
+
+    <option value="ALL">
+      All Colleges
+    </option>
+
+    <option value="DELHI">
+     Delhi
+    </option>
+        <option value="HARYANA">
+     Haryana
+    </option>
+        <option value="JHARKHAND">
+     Jharkhand
+    </option>
+
+    <option value="CHANDIGARH">
+      Chandigarh
+    </option>
+
+
+    <option value="BIHAR">
+      Bihar
+    </option>
+    <option value="JAMMU">
+      Jammu
+    </option>
+    <option value="TAMIL NADU">
+      Tamil Nadu
+    </option>
+<option value="ODISHA">
+  Odisha
+</option>
+<option value="KARNATAKA">
+  Karnataka
+</option>
+    <option value="WEST BENGAL">
+  West Bengal
+</option>
+  <option value="TELANGANA">
+  Telangana
+</option>
+      <option value="RAJASTHAN">
+  Rajasthan
+</option>  
+    <option value="CHHATTISGARH">
+  Chhattisgarh
+</option>
+        <option value="MAHARASHTRA">
+  Maharashtra
+</option>
+        
+    <option value="ASSAM">
+  Assam
+</option>
+      <option value="PUNJAB">
+  Punjab
+</option>
+    <option value="GUJARAT">
+  Gujarat
+</option>
+  <option value="HIMACHAL PRADESH">
+  Himachal Pradesh
+</option>
+  <option value="TRIPURA">
+  Tripura
+</option>
+    <option value="MANIPUR">
+  Manipur
+</option>
+    <option value="UTTARAKHAND">
+  Uttarakhand
+</option>
+    <option value="ANDHRA PRADESH">
+  Andhra pradesh
+</option>
+    <option value="PUDUCHERRY">
+  Puducherry
+</option>
+ <option value="MADHYA PRADESH">
+  Madhya Pradesh
+</option>
+    <option value="MEGHALAYA">
+  Meghalaya
+</option>
+    <option value="SIKKIM">
+  Sikkim
+</option>
+    <option value="ARUNACHAL PRADESH">
+  Aruncahal Pradesh
+</option>
+    <option value="MIZORAM">
+  Mizoram
+</option>
+    <option value="NAGALAND">
+  Nagaland
+</option>
+    <option value="GOA">
+  Goa
+</option>
+  </select>
+
+</div>
+
+
+
+
+
+      
+      <button type="submit">
+        Submit
+      </button>
+
+      <div class="success" id="successMsg">
+        Data Saved Successfully
+      </div>
+
+    </form>
+
+  </div>
+
+  <script>
+
+    document
+    .getElementById("studentForm")
+    .addEventListener("submit", function(e){
+
+      e.preventDefault();
+
+      let rankValue =
+      document.getElementById("rank").value;
+
+      let categoryValue =
+      document.getElementById("category").value;
+
+      let collegeClassValue =
+document.getElementById("collegeClass").value;
+
+      let collegeState =
+document.getElementById("collegeState").value;
+
+      // SAVE DATA IN SESSION STORAGE
+
+      // Access using:
+      // sessionStorage.getItem("rankva")
+
+      sessionStorage.setItem(
+        "rankva",
+        rankValue
+      );
+
+      // Access using:
+      // sessionStorage.getItem("category")
+
+      sessionStorage.setItem(
+        "category",
+        categoryValue
+      );
+
+      sessionStorage.setItem(
+  "collegeClass",
+  collegeClassValue
+);
+       sessionStorage.setItem(
+        "stateva",
+        collegeState
+      );
+      
+
+      document
+      .getElementById("successMsg")
+      .style.display = "block";
+
+      setTimeout(()=>{
+
+        window.location.href =
+        "index3.html";
+
+      },1200);
+
+    });
+
+  </script>
+
+</body>
+</html>

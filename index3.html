@@ -1,0 +1,2793 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Predictor Results</title>
+    <link rel="stylesheet" href="styleva3.css">
+</head>
+<body>
+
+<script>
+    // 1. Retrieve and convert rank and category from sessionStorage
+    let raank = parseInt(sessionStorage.getItem('rankva'));
+    // Make sure 'category' matches the key name you used in index2.html
+    let category = sessionStorage.getItem('category'); 
+
+let selectedClass =
+sessionStorage.getItem('collegeClass');
+  let STATE =
+sessionStorage.getItem('stateva');
+  
+    console.log("Retrieved Rank:", raank);
+    console.log("Retrieved Category:", category);
+
+    // Fallback to General if category is missing or invalid
+    if (!category) {
+        category = "General";
+    }
+
+    // ==========================================
+    // COLLEGE DATA STRUCTURES (Fill these out)
+    // ==========================================
+
+    const msitData = {  classType:["PRIVATE"], collegeState:["DELHI"] ,
+        "General": [
+            { branch: "Computer Science and Engineering", min: 19737, max: 105253 },
+            { branch: "CSE with AI", min: 41156, max: 111789 },
+            { branch: "CSE with AI and Machine Learning", min: 36395, max: 110621 },
+            { branch: "CSE with Data Science", min: 84893, max: 117557 },
+            { branch: "Computer Science and Technology", min: 87606, max: 133419 },
+            { branch: "Electrical and Electronics Engineering", min: 100885, max: 281662 },
+            { branch: "Electronics and Communication Engineering", min: 35180, max: 167895 },
+            { branch: "ECE (Advanced Communication Technology)", min: 123617, max: 208257 },
+            { branch: "Electronics Engineering (VLSI Design)", min: 55276, max: 227732 },
+            { branch: "Information Technology", min: 89926, max: 160901 },
+            { branch: "Mechanical Engineering", min: 150003, max: 351064 }
+        ],
+        "EWS": [
+          { branch: "Computer Science and Engineering", min: 19737, max: 105253 },
+            { branch: "CSE with AI", min: 41156, max: 111789 },
+            { branch: "CSE with AI and Machine Learning", min: 36395, max: 110621 },
+            { branch: "CSE with Data Science", min: 84893, max: 117557 },
+            { branch: "Computer Science and Technology", min: 87606, max: 133419 },
+            { branch: "Electrical and Electronics Engineering", min: 100885, max: 281662 },
+            { branch: "Electronics and Communication Engineering", min: 35180, max: 167895 },
+            { branch: "ECE (Advanced Communication Technology)", min: 123617, max: 208257 },
+            { branch: "Electronics Engineering (VLSI Design)", min: 55276, max: 227732 },
+            { branch: "Information Technology", min: 89926, max: 160901 },
+            { branch: "Mechanical Engineering", min: 150003, max: 351064 }
+        ],
+        "OBC": [
+          { branch: "Computer Science and Engineering", min: 19737, max: 105253 },
+            { branch: "CSE with AI", min: 41156, max: 111789 },
+            { branch: "CSE with AI and Machine Learning", min: 36395, max: 110621 },
+            { branch: "CSE with Data Science", min: 84893, max: 117557 },
+            { branch: "Computer Science and Technology", min: 87606, max: 133419 },
+            { branch: "Electrical and Electronics Engineering", min: 100885, max: 281662 },
+            { branch: "Electronics and Communication Engineering", min: 35180, max: 167895 },
+            { branch: "ECE (Advanced Communication Technology)", min: 123617, max: 208257 },
+            { branch: "Electronics Engineering (VLSI Design)", min: 55276, max: 227732 },
+            { branch: "Information Technology", min: 89926, max: 160901 },
+            { branch: "Mechanical Engineering", min: 150003, max: 351064 }
+        ],
+        "SC": [
+          { branch: "Computer Science and Engineering", min: 19737, max: 600203 },
+            { branch: "CSE with AI", min: 41156, max: 627927 },
+            { branch: "CSE with AI and Machine Learning", min: 36395, max: 571629 },
+            { branch: "CSE with Data Science", min: 84893, max: 643627 },
+            { branch: "Computer Science and Technology", min: 87606, max: 732577 },
+            { branch: "Electrical and Electronics Engineering", min: 100885, max: 1149172 },
+            { branch: "Electronics and Communication Engineering", min: 35180, max: 1119578 },
+            { branch: "ECE (Advanced Communication Technology)", min: 123617, max: 1016564 },
+            { branch: "Electronics Engineering (VLSI Design)", min: 55276, max: 997427 },
+            { branch: "Information Technology", min: 89926, max: 926051 },
+            { branch: "Mechanical Engineering", min: 150003, max: 1019090 }
+        ],
+        "ST": [
+          { branch: "Computer Science and Engineering", min: 19737, max: 1171733 },
+            { branch: "CSE with AI", min: 41156, max: 119459794 },
+            { branch: "CSE with AI and Machine Learning", min: 36395, max: 760299 },
+            { branch: "CSE with Data Science", min: 84893, max: 3453453443 },
+            { branch: "Computer Science and Technology", min: 87606, max: 747794 },
+            { branch: "Electrical and Electronics Engineering", min: 100885, max: 28166243 },
+            { branch: "Electronics and Communication Engineering", min: 35180, max: 16789534 },
+            { branch: "ECE (Advanced Communication Technology)", min: 123617, max: 20825743 },
+            { branch: "Electronics Engineering (VLSI Design)", min: 55276, max: 1248079 },
+            { branch: "Information Technology", min: 89926, max: 160902431 },
+            { branch: "Mechanical Engineering", min: 150003, max: 351064243 }
+        ]
+    };
+
+    const ccetData = {  classType:["STATE"], collegeState:["CHANDIGARH"] ,
+        "General": [
+            { branch: "Civil Engineering", min: 0, max: 278168 },
+            { branch: "Computer Sci. and Engineering", min: 0, max: 90531 },
+            { branch: "Electronics and Comm. Engineering", min: 0, max: 105716 },
+            { branch: "Mechanical Engineering", min: 0, max: 203711 }
+        ],
+        "EWS": [{ branch: "Civil Engineering", min: 0, max: 851431 },
+            { branch: "Computer Sci. and Engineering", min: 0, max: 95922 },
+            { branch: "Electronics and Comm. Engineering", min: 0, max: 112820 },
+            { branch: "Mechanical Engineering", min: 0, max: 238336 }],
+        "OBC": [{ branch: "Civil Engineering", min: 0, max: 278168 },
+            { branch: "Computer Sci. and Engineering", min: 0, max: 90531 },
+            { branch: "Electronics and Comm. Engineering", min: 0, max: 105716 },
+            { branch: "Mechanical Engineering", min: 0, max: 203711 }],
+        "SC": [{ branch: "Civil Engineering", min: 0, max: 259234 },
+            { branch: "Computer Sci. and Engineering", min: 0, max: 150528 },
+            { branch: "Electronics and Comm. Engineering", min: 0, max: 226750 },
+            { branch: "Mechanical Engineering", min: 0, max: 248252 }],
+        "ST": [{ branch: "Civil Engineering", min: 0, max: 344970 },
+            { branch: "Computer Sci. and Engineering", min: 0, max: 90531 },
+            { branch: "Electronics and Comm. Engineering", min: 0, max: 105716 },
+            { branch: "Mechanical Engineering", min: 0, max: 317799 }]
+    };
+
+    const BITData = { classType:["GFTI"], collegeState:["BIHAR"] ,
+        "General": [
+            { branch: "Artificial intelligence", max: 118778 },
+            { branch: "CiVIL Engineering", max: 562448 },
+            { branch: "Electrical and Electronics", max: 366074 },
+            { branch: "Electronics and Communication Engineering", max: 196089 },
+            { branch: "Mechanical Engineering", max: 619460 }
+        ],
+        "EWS": [{ branch: "Artificial intelligence", max: 118778 },
+            { branch: "CiVIL Engineering", max: 562448 },
+            { branch: "Electrical and Electronics", max: 366074 },
+            { branch: "Electronics and Communication Engineering", max: 196089 },
+            { branch: "Mechanical Engineering", max: 619460 }],
+        "OBC": [{ branch: "Artificial intelligence", max: 118778 },
+            { branch: "CiVIL Engineering", max: 562448 },
+            { branch: "Electrical and Electronics", max: 366074 },
+            { branch: "Electronics and Communication Engineering", max: 196089 },
+            { branch: "Mechanical Engineering", max: 619460 }],
+        "SC": [{ branch: "Artificial intelligence", max: 118778 },
+            { branch: "CiVIL Engineering", max: 562448 },
+            { branch: "Electrical and Electronics", max: 366074 },
+            { branch: "Electronics and Communication Engineering", max: 196089 },
+            { branch: "Mechanical Engineering", max: 619460 }],
+        "ST": [{ branch: "Artificial intelligence", max: 118778 },
+            { branch: "CiVIL Engineering", max: 562448 },
+            { branch: "Electrical and Electronics", max: 366074 },
+            { branch: "Electronics and Communication Engineering", max: 196089 },
+            { branch: "Mechanical Engineering", max: 619460 }]
+    };
+
+    const DTUData = {  classType:["STATE"], collegeState:["DELHI"] ,
+        "General": [
+            { branch: "Bio technology", max: 60550 },
+            { branch: "Chemical Engineering", max: 56949 },
+            { branch: "Civil Engineering", max: 61474 },
+            { branch: "Computer Science and Engineering", max: 11509 },
+            { branch: "Computer Science with Data Science", max: 12508 },
+            { branch: "Electrical Engineering", max: 33010 },
+            { branch: "Electronics and Communication Engineering", max: 22369 },
+            { branch: "Electronics Engineering with VLSI Design and Technology", max: 25266 },
+            { branch: "Engineering Physics", max: 47271 },
+            { branch: "Environmental Engineering", max: 58622 },
+            { branch: "Information Technology", max: 14563 },
+            { branch: "Information Technology with Cyber Security", max: 19065 },
+            { branch: "Mathematics and Computing", max: 20679 },
+            { branch: "Mechanical Engineering", max: 47203 },
+            { branch: "Mechanical Engineering with Automotive Engineering", max: 49583 },
+            { branch: "Production and industrial Engineering", max: 62530 },
+            { branch: "Software Engineering", max: 18821 }
+        ],
+        "EWS": [{ branch: "Bio technology", max: 140244 },
+            { branch: "Chemical Engineering", max: 125062 },
+            { branch: "Civil Engineering", max: 134993 },
+            { branch: "Computer Science and Engineering", max: 27670 },
+            { branch: "Computer Science with Data Science", max: 28333 },
+            { branch: "Electrical Engineering", max: 79048 },
+            { branch: "Electronics and Communication Engineering", max: 55620 },
+            { branch: "Electronics Engineering with VLSI Design and Technology", max: 60649 },
+            { branch: "Engineering Physics", max: 111899 },
+            { branch: "Environmental Engineering", max: 149774 },
+            { branch: "Information Technology", max: 33875 },
+            { branch: "Information Technology with Cyber Security", max: 36194 },
+            { branch: "Mathematics and Computing", max: 49805 },
+            { branch: "Mechanical Engineering", max: 110006 },
+            { branch: "Mechanical Engineering with Automotive Engineering", max: 111566},
+            { branch: "Production and industrial Engineering", max: 129464 },
+            { branch: "Software Engineering", max: 42387 }],
+        "OBC": [{ branch: "Bio technology", max: 252856 },
+            { branch: "Chemical Engineering", max: 221288 },
+            { branch: "Civil Engineering", max: 236405 },
+            { branch: "Computer Science and Engineering", max: 49930 },
+            { branch: "Computer Science with Data Science", max: 54273 },
+            { branch: "Electrical Engineering", max: 147712 },
+            { branch: "Electronics and Communication Engineering", max: 105320 },
+            { branch: "Electronics Engineering with VLSI Design and Technology", max: 109834 },
+            { branch: "Engineering Physics", max: 200344 },
+            { branch: "Environmental Engineering", max: 245862 },
+            { branch: "Information Technology", max: 70083},
+            { branch: "Information Technology with Cyber Security", max: 83250 },
+            { branch: "Mathematics and Computing", max: 100268 },
+            { branch: "Mechanical Engineering", max: 183462 },
+            { branch: "Mechanical Engineering with Automotive Engineering", max: 189390 },
+            { branch: "Production and industrial Engineering", max: 238229 },
+            { branch: "Software Engineering", max: 80436 }],
+        "SC": [{ branch: "Bio technology", max: 510076 },
+            { branch: "Chemical Engineering", max: 469072 },
+            { branch: "Civil Engineering", max: 475427 },
+            { branch: "Computer Science and Engineering", max: 109484 },
+            { branch: "Computer Science with Data Science", max: 107590 },
+            { branch: "Electrical Engineering", max: 286821 },
+            { branch: "Electronics and Communication Engineering", max: 209811 },
+            { branch: "Electronics Engineering with VLSI Design and Technology", max: 222503 },
+            { branch: "Engineering Physics", max: 440143 },
+            { branch: "Environmental Engineering", max: 521018 },
+            { branch: "Information Technology", max: 143617 },
+            { branch: "Information Technology with Cyber Security", max: 165771 },
+            { branch: "Mathematics and Computing", max: 200587 },
+            { branch: "Mechanical Engineering", max: 378952 },
+            { branch: "Mechanical Engineering with Automotive Engineering", max: 418258 },
+            { branch: "Production and industrial Engineering", max: 499047 },
+            { branch: "Software Engineering", max: 175926 }],
+        "ST": [{ branch: "Bio technology", max: 596929 },
+            { branch: "Chemical Engineering", max: 747794 },
+            { branch: "Civil Engineering", max: 404806 },
+            { branch: "Computer Science and Engineering", max: 304203 },
+            { branch: "Computer Science with Data Science", max: 304227 },
+            { branch: "Electrical Engineering", max: 994975 },
+            { branch: "Electronics and Communication Engineering", max: 724927 },
+            { branch: "Electronics Engineering with VLSI Design and Technology", max: 797962 },
+            { branch: "Engineering Physics", max: 880496 },
+            { branch: "Environmental Engineering", max: 643847 },
+            { branch: "Information Technology", max: 375308 },
+            { branch: "Information Technology with Cyber Security", max: 432099 },
+            { branch: "Mathematics and Computing", max: 664373 },
+            { branch: "Mechanical Engineering", max: 1353901 },
+            { branch: "Mechanical Engineering with Automotive Engineering", max: 783096 },
+            { branch: "Production and industrial Engineering", max: 1029379 },
+            { branch: "Software Engineering", max: 470969 }]
+    };
+
+  const NITSRIData = {  classType:["NIT"], collegeState:["JAMMU"] ,
+        "General": [
+            { branch: "Computer Science and Engineering", min: 19737, max: 31866 },
+            { branch: "Chemical Engineering", min: 41156, max: 78711 },
+            { branch: "Civil Engineering", min: 36395, max: 82085 },
+            { branch: "Electrical Engineering", min: 84893, max: 52830 },
+            { branch: "Metallurgical and Materials Engineering", min: 87606, max: 93661 },
+            { branch: "Electronics and Communication Engineering", min: 35180, max: 45167 },
+            { branch: "Information Technology", min: 89926, max: 38429 },
+            { branch: "Mechanical Engineering", min: 150003, max: 61539 }
+        ],
+        "EWS": [
+{ branch: "Computer Science and Engineering", min: 19737, max: 35181 },
+            { branch: "Chemical Engineering", min: 41156, max: 95774 },
+            { branch: "Civil Engineering", min: 36395, max: 106571 },
+            { branch: "Electrical Engineering", min: 84893, max: 57720 },
+            { branch: "Metallurgical and Materials Engineering", min: 87606, max: 108750 },
+            { branch: "Electronics and Communication Engineering", min: 35180, max: 47458 },
+            { branch: "Information Technology", min: 89926, max: 43344 },
+            { branch: "Mechanical Engineering", min: 150003, max: 73894 }
+        ],
+        "ST": [
+{ branch: "Computer Science and Engineering", min: 19737, max: 208179 },
+            { branch: "Chemical Engineering", min: 41156, max:264028  },
+            { branch: "Civil Engineering", min: 36395, max: 256342 },
+            { branch: "Electrical Engineering", min: 84893, max: 241158 },
+            { branch: "Metallurgical and Materials Engineering", min: 87606, max: 283410 },
+            { branch: "Electronics and Communication Engineering", min: 35180, max: 230897 },
+            { branch: "Information Technology", min: 89926, max: 229431 },
+            { branch: "Mechanical Engineering", min: 150003, max: 262947 }
+        ],
+        "SC": [
+{ branch: "Computer Science and Engineering", min: 19737, max: 108892 },
+            { branch: "Chemical Engineering", min: 41156, max: 191116 },
+            { branch: "Civil Engineering", min: 36395, max: 201827 },
+            { branch: "Electrical Engineering", min: 84893, max: 167632 },
+            { branch: "Metallurgical and Materials Engineering", min: 87606, max: 212540 },
+            { branch: "Electronics and Communication Engineering", min: 35180, max: 150520 },
+            { branch: "Information Technology", min: 89926, max: 146512 },
+            { branch: "Mechanical Engineering", min: 150003, max: 190729 }
+        ],
+        "OBC": [
+{ branch: "Computer Science and Engineering", min: 19737, max: 38845 },
+            { branch: "Chemical Engineering", min: 41156, max: 94846 },
+            { branch: "Civil Engineering", min: 36395, max: 101999 },
+            { branch: "Electrical Engineering", min: 84893, max: 60753 },
+            { branch: "Metallurgical and Materials Engineering", min: 87606, max: 110590 },
+            { branch: "Electronics and Communication Engineering", min: 35180, max: 49300 },
+            { branch: "Information Technology", min: 89926, max: 47492 },
+            { branch: "Mechanical Engineering", min: 150003, max: 70828 }
+        ]
+    };
+
+
+  
+
+  const NITTRIData = {
+  classType: ["NIT"], 
+  collegeState: ["TAMIL NADU"],
+  
+  "General": [
+    { branch: "Chemical Engineering", min: 12485, max: 13111 },
+    { branch: "Civil Engineering", min: 17364, max: 21566 },
+    { branch: "Computer Science and Engineering", min: 1368, max: 1605 },
+    { branch: "Electrical and Electronics Engineering", min: 4542, max: 6783 },
+    { branch: "Electronics and Communication Engineering", min: 3413, max: 3878 },
+    { branch: "Instrumentation and Control Engineering", min: 10819, max: 12291 },
+    { branch: "Mechanical Engineering", min: 6204, max: 9670 },
+    { branch: "Metallurgical and Materials Engineering", min: 22363, max: 24515 },
+    { branch: "Production Engineering", min: 18034, max: 21869 }
+  ],
+  
+  "EWS": [
+    { branch: "Chemical Engineering", min: 15602, max: 15672 },
+    { branch: "Civil Engineering", min: 23949, max: 29107 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 }, // Blank entry handled as 0
+    { branch: "Electrical and Electronics Engineering", min: 8228, max: 9727 },
+    { branch: "Electronics and Communication Engineering", min: 4499, max: 6327 },
+    { branch: "Instrumentation and Control Engineering", min: 13229, max: 13635 },
+    { branch: "Mechanical Engineering", min: 13786, max: 13786 },
+    { branch: "Metallurgical and Materials Engineering", min: 28373, max: 29709 },
+    { branch: "Production Engineering", min: 25044, max: 27929 }
+  ],
+  
+  "OBC": [
+    { branch: "Chemical Engineering", min: 20153, max: 23984 },
+    { branch: "Civil Engineering", min: 25525, max: 29335 },
+    { branch: "Computer Science and Engineering", min: 2437, max: 2866 },
+    { branch: "Electrical and Electronics Engineering", min: 10181, max: 10640 },
+    { branch: "Electronics and Communication Engineering", min: 4662, max: 4662 },
+    { branch: "Instrumentation and Control Engineering", min: 14384, max: 16947 },
+    { branch: "Mechanical Engineering", min: 14003, max: 18476 },
+    { branch: "Metallurgical and Materials Engineering", min: 30742, max: 33190 },
+    { branch: "Production Engineering", min: 29763, max: 29893 }
+  ],
+  
+  "SC": [
+    { branch: "Chemical Engineering", min: 82174, max: 82174 },
+    { branch: "Civil Engineering", min: 96933, max: 96933 },
+    { branch: "Computer Science and Engineering", min: 13859, max: 13859 },
+    { branch: "Electrical and Electronics Engineering", min: 40065, max: 42467 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 }, // Blank entry handled as 0
+    { branch: "Instrumentation and Control Engineering", min: 70069, max: 71711 },
+    { branch: "Mechanical Engineering", min: 45217, max: 45217 },
+    { branch: "Metallurgical and Materials Engineering", min: 105974, max: 105974 },
+    { branch: "Production Engineering", min: 104535, max: 117537 }
+  ],
+  
+  "ST": [
+    { branch: "Chemical Engineering", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical and Electronics Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Instrumentation and Control Engineering", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 0, max: 0 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 0 },
+    { branch: "Production Engineering", min: 0, max: 0 }
+  ]
+};
+  const NITROUData = {
+  classType: ["NIT"],
+  collegeState: ["ODISHA"],
+  
+  "General": [
+    { branch: "Artificial Intelligence", min: 4549, max: 5503 },
+    { branch: "Biomedical Engineering", min: 33326, max: 37705 },
+    { branch: "Biotechnology", min: 30697, max: 36849 },
+    { branch: "Ceramic Engineering", min: 34480, max: 37762 },
+    { branch: "Chemical Engineering", min: 18553, max: 20063 },
+    { branch: "Civil Engineering", min: 26252, max: 28386 },
+    { branch: "Computer Science and Engineering", min: 3483, max: 3931 },
+    { branch: "Electrical Engineering", min: 10172, max: 12968 },
+    { branch: "Electronics and Communication Engineering", min: 6009, max: 6689 },
+    { branch: "Electronics and Instrumentation Engineering", min: 8441, max: 9668 },
+    { branch: "Food Process Engineering", min: 37970, max: 43420 },
+    { branch: "Industrial Design", min: 28417, max: 29071 },
+    { branch: "Mechanical Engineering", min: 15083, max: 17648 },
+    { branch: "Metallurgical and Materials Engineering", min: 29432, max: 31627 },
+    { branch: "Mining Engineering", min: 29069, max: 36141 }
+  ],
+  
+  "EWS": [
+    { branch: "Artificial Intelligence", min: 6018, max: 6359 },
+    { branch: "Biomedical Engineering", min: 37934, max: 37934 },
+    { branch: "Biotechnology", min: 0, max: 0 },
+    { branch: "Ceramic Engineering", min: 41236, max: 41293 },
+    { branch: "Chemical Engineering", min: 21669, max: 23144 },
+    { branch: "Civil Engineering", min: 30123, max: 32840 },
+    { branch: "Computer Science and Engineering", min: 4437, max: 4767 },
+    { branch: "Electrical Engineering", min: 13710, max: 15344 },
+    { branch: "Electronics and Communication Engineering", min: 6806, max: 8111 },
+    { branch: "Electronics and Instrumentation Engineering", min: 0, max: 0 },
+    { branch: "Food Process Engineering", min: 46570, max: 46570 },
+    { branch: "Industrial Design", min: 30031, max: 30031 },
+    { branch: "Mechanical Engineering", min: 19425, max: 21934 },
+    { branch: "Metallurgical and Materials Engineering", min: 34332, max: 34332 },
+    { branch: "Mining Engineering", min: 41355, max: 41355 }
+  ],
+  
+  "OBC": [
+    { branch: "Artificial Intelligence", min: 7190, max: 8267 },
+    { branch: "Biomedical Engineering", min: 46813, max: 49103 },
+    { branch: "Biotechnology", min: 44363, max: 45919 },
+    { branch: "Ceramic Engineering", min: 42099, max: 45473 },
+    { branch: "Chemical Engineering", min: 27018, max: 27066 },
+    { branch: "Civil Engineering", min: 30719, max: 31394 },
+    { branch: "Computer Science and Engineering", min: 6159, max: 6621 },
+    { branch: "Electrical Engineering", min: 17092, max: 19055 },
+    { branch: "Electronics and Communication Engineering", min: 9790, max: 10298 },
+    { branch: "Electronics and Instrumentation Engineering", min: 13894, max: 16604 },
+    { branch: "Food Process Engineering", min: 49036, max: 49036 },
+    { branch: "Industrial Design", min: 31193, max: 36312 },
+    { branch: "Mechanical Engineering", min: 20976, max: 22531 },
+    { branch: "Metallurgical and Materials Engineering", min: 35998, max: 37891 },
+    { branch: "Mining Engineering", min: 39753, max: 39933 }
+  ],
+  
+  "SC": [
+    { branch: "Artificial Intelligence", min: 0, max: 0 },
+    { branch: "Biomedical Engineering", min: 0, max: 0 },
+    { branch: "Biotechnology", min: 127144, max: 150169 },
+    { branch: "Ceramic Engineering", min: 146245, max: 151282 },
+    { branch: "Chemical Engineering", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 19449, max: 26996 },
+    { branch: "Electrical Engineering", min: 56799, max: 67479 },
+    { branch: "Electronics and Communication Engineering", min: 37526, max: 41037 },
+    { branch: "Electronics and Instrumentation Engineering", min: 0, max: 0 },
+    { branch: "Food Process Engineering", min: 164370, max: 164370 },
+    { branch: "Industrial Design", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 82262, max: 82262 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 0 },
+    { branch: "Mining Engineering", min: 155834, max: 155834 }
+  ],
+  
+  "ST": [
+    { branch: "Artificial Intelligence", min: 0, max: 0 },
+    { branch: "Biomedical Engineering", min: 0, max: 0 },
+    { branch: "Biotechnology", min: 0, max: 0 },
+    { branch: "Ceramic Engineering", min: 0, max: 0 },
+    { branch: "Chemical Engineering", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Instrumentation Engineering", min: 0, max: 0 },
+    { branch: "Food Process Engineering", min: 0, max: 0 },
+    { branch: "Industrial Design", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 0, max: 0 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 0 },
+    { branch: "Mining Engineering", min: 0, max: 0 }
+  ]
+};
+  const NITSURData = {
+  classType: ["NIT"],
+  collegeState: ["KARNATAKA"],
+  
+  "General": [
+    { branch: "Artificial Intelligence", min: 2870, max: 3264 },
+    { branch: "Chemical Engineering", min: 13660, max: 17020 },
+    { branch: "Civil Engineering", min: 14102, max: 25375 },
+    { branch: "Computational and Data Science", min: 4236, max: 4470 },
+    { branch: "Computer Science and Engineering", min: 1923, max: 2158 },
+    { branch: "Electrical and Electronics Engineering", min: 7141, max: 7858 },
+    { branch: "Electronics and Communication Engineering", min: 3980, max: 5316 },
+    { branch: "Information Technology", min: 3192, max: 3739 },
+    { branch: "Mechanical Engineering", min: 10786, max: 14036 },
+    { branch: "Metallurgical and Materials Engineering", min: 22774, max: 24126 },
+    { branch: "Mining Engineering", min: 25049, max: 31511 }
+  ],
+  
+  "EWS": [
+    { branch: "Artificial Intelligence", min: 3393, max: 3929 },
+    { branch: "Chemical Engineering", min: 19763, max: 20551 },
+    { branch: "Civil Engineering", min: 25914, max: 29433 },
+    { branch: "Computational and Data Science", min: 5090, max: 5090 },
+    { branch: "Computer Science and Engineering", min: 3274, max: 3274 },
+    { branch: "Electrical and Electronics Engineering", min: 9775, max: 10995 },
+    { branch: "Electronics and Communication Engineering", min: 5793, max: 6196 },
+    { branch: "Information Technology", min: 4056, max: 4448 },
+    { branch: "Mechanical Engineering", min: 15427, max: 16362 },
+    { branch: "Metallurgical and Materials Engineering", min: 28652, max: 28652 },
+    { branch: "Mining Engineering", min: 36001, max: 36001 }
+  ],
+  
+  "OBC": [
+    { branch: "Artificial Intelligence", min: 5168, max: 5892 },
+    { branch: "Chemical Engineering", min: 23021, max: 23353 },
+    { branch: "Civil Engineering", min: 28533, max: 31017 },
+    { branch: "Computational and Data Science", min: 0, max: 0 }, // Blank entry handled as 0
+    { branch: "Computer Science and Engineering", min: 3030, max: 3606 },
+    { branch: "Electrical and Electronics Engineering", min: 8312, max: 12465 },
+    { branch: "Electronics and Communication Engineering", min: 7012, max: 7933 },
+    { branch: "Information Technology", min: 5930, max: 5930 },
+    { branch: "Mechanical Engineering", min: 18734, max: 21278 },
+    { branch: "Metallurgical and Materials Engineering", min: 29295, max: 32500 },
+    { branch: "Mining Engineering", min: 36117, max: 37516 }
+  ],
+  
+  "SC": [
+    { branch: "Artificial Intelligence", min: 0, max: 0 }, // Blank entry handled as 0
+    { branch: "Chemical Engineering", min: 0, max: 0 },    // Blank entry handled as 0
+    { branch: "Civil Engineering", min: 107197, max: 108003 },
+    { branch: "Computational and Data Science", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical and Electronics Engineering", min: 57417, max: 57417 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Information Technology", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 75247, max: 75247 }, // Note: image 5142 also shows an unmapped SC row for ME at 103486-103687, kept standard pool hierarchy here
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 0 },
+    { branch: "Mining Engineering", min: 121976, max: 121976 }
+  ],
+  
+  "ST": [
+    { branch: "Artificial Intelligence", min: 0, max: 0 },
+    { branch: "Chemical Engineering", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computational and Data Science", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical and Electronics Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Information Technology", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 0, max: 0 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 0 },
+    { branch: "Mining Engineering", min: 0, max: 0 }
+  ]
+};
+const NITCALData = {
+  classType: ["NIT"],
+  collegeState: ["KERALA"],
+  
+  "General": [
+    { branch: "Biotechnology", min: 31920, max: 37730 },
+    { branch: "Chemical Engineering", min: 21914, max: 24701 },
+    { branch: "Civil Engineering", min: 28414, max: 31804 },
+    { branch: "Computer Science and Engineering", min: 3672, max: 4545 },
+    { branch: "Electrical and Electronics Engineering", min: 11400, max: 13919 },
+    { branch: "Electronics and Communication Engineering", min: 6696, max: 8320 },
+    { branch: "Engineering Physics", min: 13950, max: 23351 },
+    { branch: "Materials Science and Engineering", min: 32094, max: 38711 },
+    { branch: "Mechanical Engineering", min: 16733, max: 20110 },
+    { branch: "Production Engineering", min: 29811, max: 36506 }
+  ],
+  
+  "EWS": [
+    { branch: "Biotechnology", min: 39831, max: 39831 },
+    { branch: "Chemical Engineering", min: 26884, max: 26884 },
+    { branch: "Civil Engineering", min: 33490, max: 36001 },
+    { branch: "Computer Science and Engineering", min: 5090, max: 5122 },
+    { branch: "Electrical and Electronics Engineering", min: 14850, max: 14850 },
+    { branch: "Electronics and Communication Engineering", min: 9150, max: 9641 },
+    { branch: "Engineering Physics", min: 28834, max: 28834 },
+    { branch: "Materials Science and Engineering", min: 41207, max: 41207 },
+    { branch: "Mechanical Engineering", min: 21931, max: 23021 },
+    { branch: "Production Engineering", min: 39850, max: 42100 }
+  ],
+  
+  "OBC": [
+    { branch: "Biotechnology", min: 41056, max: 44387 },
+    { branch: "Chemical Engineering", min: 28652, max: 29295 },
+    { branch: "Civil Engineering", min: 32740, max: 36117 },
+    { branch: "Computer Science and Engineering", min: 5793, max: 6107 },
+    { branch: "Electrical and Electronics Engineering", min: 15427, max: 16430 },
+    { branch: "Electronics and Communication Engineering", min: 9775, max: 10712 },
+    { branch: "Engineering Physics", min: 31271, max: 31548 },
+    { branch: "Materials Science and Engineering", min: 41355, max: 45217 },
+    { branch: "Mechanical Engineering", min: 25525, max: 25914 },
+    { branch: "Production Engineering", min: 37516, max: 40065 }
+  ],
+  
+  "SC": [
+    { branch: "Biotechnology", min: 147182, max: 147182 },
+    { branch: "Chemical Engineering", min: 114061, max: 114061 },
+    { branch: "Civil Engineering", min: 115000, max: 121976 },
+    { branch: "Computer Science and Engineering", min: 15403, max: 39012 },
+    { branch: "Electrical and Electronics Engineering", min: 69114, max: 70069 },
+    { branch: "Electronics and Communication Engineering", min: 51042, max: 54100 },
+    { branch: "Engineering Physics", min: 98114, max: 104231 },
+    { branch: "Materials Science and Engineering", min: 156052, max: 156052 },
+    { branch: "Mechanical Engineering", min: 81200, max: 92352 },
+    { branch: "Production Engineering", min: 122105, max: 125199 }
+  ],
+  
+  "ST": [
+    { branch: "Biotechnology", min: 0, max: 0 },
+    { branch: "Chemical Engineering", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical and Electronics Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Engineering Physics", min: 0, max: 0 },
+    { branch: "Materials Science and Engineering", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 0, max: 0 },
+    { branch: "Production Engineering", min: 0, max: 0 }
+  ]
+};
+const NITWARData = {
+  classType: ["NIT"],
+  collegeState: ["TELANGANA"],
+  
+  "General": [
+    { branch: "Biotechnology", min: 28411, max: 32094 },
+    { branch: "Chemical Engineering", min: 15112, max: 19894 },
+    { branch: "Civil Engineering", min: 21915, max: 25525 },
+    { branch: "Computer Science and Engineering", min: 1435, max: 2311 },
+    { branch: "Electrical and Electronics Engineering", min: 6696, max: 8312 },
+    { branch: "Electronics and Communication Engineering", min: 3959, max: 4851 },
+    { branch: "Mathematics and Computing", min: 2870, max: 3672 },
+    { branch: "Mechanical Engineering", min: 10461, max: 14707 },
+    { branch: "Metallurgical and Materials Engineering", min: 26177, max: 31200 }
+  ],
+  
+  "EWS": [
+    { branch: "Biotechnology", min: 36117, max: 36117 },
+    { branch: "Chemical Engineering", min: 21931, max: 21931 },
+    { branch: "Civil Engineering", min: 28445, max: 28834 },
+    { branch: "Computer Science and Engineering", min: 2516, max: 2516 },
+    { branch: "Electrical and Electronics Engineering", min: 9150, max: 9150 },
+    { branch: "Electronics and Communication Engineering", min: 5312, max: 5793 },
+    { branch: "Mathematics and Computing", min: 3929, max: 3929 },
+    { branch: "Mechanical Engineering", min: 15427, max: 15602 },
+    { branch: "Metallurgical and Materials Engineering", min: 32500, max: 33490 }
+  ],
+  
+  "OBC": [
+    { branch: "Biotechnology", min: 36506, max: 38711 },
+    { branch: "Chemical Engineering", min: 23021, max: 25375 },
+    { branch: "Civil Engineering", min: 29433, max: 29811 },
+    { branch: "Computer Science and Engineering", min: 3030, max: 3192 },
+    { branch: "Electrical and Electronics Engineering", min: 9641, max: 9775 },
+    { branch: "Electronics and Communication Engineering", min: 5892, max: 6196 },
+    { branch: "Mathematics and Computing", min: 4120, max: 4236 },
+    { branch: "Mechanical Engineering", min: 16321, max: 17020 },
+    { branch: "Metallurgical and Materials Engineering", min: 36001, max: 37730 }
+  ],
+  
+  "SC": [
+    { branch: "Biotechnology", min: 121976, max: 122105 },
+    { branch: "Chemical Engineering", min: 98114, max: 98114 },
+    { branch: "Civil Engineering", min: 104231, max: 107197 },
+    { branch: "Computer Science and Engineering", min: 15403, max: 15403 },
+    { branch: "Electrical and Electronics Engineering", min: 51042, max: 51042 },
+    { branch: "Electronics and Communication Engineering", min: 39012, max: 39012 },
+    { branch: "Mathematics and Computing", min: 0, max: 0 }, // No vacant seats listed in CSAB pool
+    { branch: "Mechanical Engineering", min: 69114, max: 71206 },
+    { branch: "Metallurgical and Materials Engineering", min: 114061, max: 115000 }
+  ],
+  
+  "ST": [
+    { branch: "Biotechnology", min: 0, max: 0 },
+    { branch: "Chemical Engineering", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical and Electronics Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Mathematics and Computing", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 0, max: 0 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 0 }
+  ]
+};
+const NITALLData = {
+  classType: ["NIT"],
+  collegeState: ["UTTAR PRADESH"],
+  
+  "General": [
+    { branch: "Biotechnology", min: 38315, max: 46188 },
+    { branch: "Chemical Engineering", min: 24797, max: 27945 },
+    { branch: "Civil Engineering", min: 30465, max: 33608 },
+    { branch: "Computer Science and Engineering", min: 3634, max: 5417 },
+    { branch: "Electrical Engineering", min: 11807, max: 13686 },
+    { branch: "Electronics and Communication Engineering", min: 8105, max: 10104 },
+    { branch: "Engineering and Computational Mechanics", min: 15929, max: 17950 },
+    { branch: "Materials Engineering", min: 30556, max: 37327 },
+    { branch: "Mechanical Engineering", min: 19986, max: 24194 },
+    { branch: "Production and Industrial Engineering", min: 34379, max: 37419 }
+  ],
+  
+  "EWS": [
+    { branch: "Biotechnology", min: 48247, max: 53920 },
+    { branch: "Chemical Engineering", min: 29703, max: 29703 },
+    { branch: "Civil Engineering", min: 35599, max: 36677 },
+    { branch: "Computer Science and Engineering", min: 5597, max: 6552 },
+    { branch: "Electrical Engineering", min: 15620, max: 16275 },
+    { branch: "Electronics and Communication Engineering", min: 10946, max: 11789 },
+    { branch: "Engineering and Computational Mechanics", min: 20270, max: 20270 },
+    { branch: "Materials Engineering", min: 42738, max: 42738 },
+    { branch: "Mechanical Engineering", min: 26740, max: 28873 },
+    { branch: "Production and Industrial Engineering", min: 40390, max: 40390 }
+  ],
+  
+  "OBC": [
+    { branch: "Biotechnology", min: 49463, max: 54413 },
+    { branch: "Chemical Engineering", min: 30305, max: 33872 },
+    { branch: "Civil Engineering", min: 35657, max: 38679 },
+    { branch: "Computer Science and Engineering", min: 6791, max: 8478 },
+    { branch: "Electrical Engineering", min: 14782, max: 14782 },
+    { branch: "Electronics and Communication Engineering", min: 14228, max: 15815 },
+    { branch: "Engineering and Computational Mechanics", min: 23097, max: 23098 },
+    { branch: "Materials Engineering", min: 40133, max: 49288 },
+    { branch: "Mechanical Engineering", min: 27191, max: 27754 },
+    { branch: "Production and Industrial Engineering", min: 43491, max: 51231 }
+  ],
+  
+  "SC": [
+    { branch: "Biotechnology", min: 133047, max: 161255 },
+    { branch: "Chemical Engineering", min: 117018, max: 117018 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 23594, max: 35806 },
+    { branch: "Electrical Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Engineering and Computational Mechanics", min: 99105, max: 99984 },
+    { branch: "Materials Engineering", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 107787, max: 111983 },
+    { branch: "Production and Industrial Engineering", min: 155861, max: 155861 }
+  ],
+  
+  "ST": [
+    { branch: "Biotechnology", min: 0, max: 0 },
+    { branch: "Chemical Engineering", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Engineering and Computational Mechanics", min: 0, max: 0 },
+    { branch: "Materials Engineering", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 0, max: 0 },
+    { branch: "Production and Industrial Engineering", min: 0, max: 0 }
+  ]
+};
+const NITNAGData = {
+  classType: ["NIT"],
+  collegeState: ["MAHARASHTRA"],
+
+  "General": [
+    { branch: "Chemical Engineering", min: 0, max: 34359 },
+    { branch: "Civil Engineering", min: 0, max: 40516 },
+    { branch: "Computer Science and Engineering", min: 0, max: 7600 },
+    { branch: "Electrical and Electronics Engineering", min: 0, max: 19494 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 13127 },
+    { branch: "Mechanical Engineering", min: 0, max: 24952 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 45214 },
+    { branch: "Mining Engineering", min: 0, max: 50269 }
+  ],
+
+  "EWS": [
+    { branch: "Chemical Engineering", min: 0, max: 39700 },
+    { branch: "Civil Engineering", min: 0, max: 44735 },
+    { branch: "Computer Science and Engineering", min: 0, max: 9841 },
+    { branch: "Electrical and Electronics Engineering", min: 0, max: 20594 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 14056 },
+    { branch: "Mechanical Engineering", min: 0, max: 29474 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 50679 },
+    { branch: "Mining Engineering", min: 0, max: 51478 }
+  ],
+
+  "OBC": [
+    { branch: "Chemical Engineering", min: 0, max: 39685 },
+    { branch: "Civil Engineering", min: 0, max: 46853 },
+    { branch: "Computer Science and Engineering", min: 0, max: 10512 },
+    { branch: "Electrical and Electronics Engineering", min: 0, max: 24213 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 16866 },
+    { branch: "Mechanical Engineering", min: 0, max: 30461 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 53517 },
+    { branch: "Mining Engineering", min: 0, max: 55805 }
+  ],
+
+  "SC": [
+    { branch: "Chemical Engineering", min: 0, max: 134729 },
+    { branch: "Civil Engineering", min: 0, max: 147102 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical and Electronics Engineering", min: 0, max: 86164 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 69448 },
+    { branch: "Mechanical Engineering", min: 0, max: 118868 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 169434 },
+    { branch: "Mining Engineering", min: 0, max: 179785 }
+  ],
+
+  "ST": [
+    { branch: "Chemical Engineering", min: 0, max: 264099 },
+    { branch: "Civil Engineering", min: 0, max: 258547 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical and Electronics Engineering", min: 0, max: 172100 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 97539 },
+    { branch: "Mechanical Engineering", min: 0, max: 150219 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 207649 },
+    { branch: "Mining Engineering", min: 0, max: 322987 }
+  ]
+};
+
+const NITJAIData = {
+  classType: ["NIT"],
+  collegeState: ["RAJASTHAN"],
+  
+  "General": [ 
+    {branch:  "Artificial Intelligence and Data engineering"   , min:0 , max:7777 } ,
+    { branch: "Chemical Engineering", min: 21931, max: 28623 },
+    { branch: "Civil Engineering", min: 28445, max: 37637 },
+    { branch: "Computer Science and Engineering", min: 3929, max: 5995 },
+    { branch: "Electrical Engineering", min: 14850, max: 16730 },
+    { branch: "Electronics and Communication Engineering", min: 9150, max: 10587 },
+    { branch: "Mechanical Engineering", min: 16733, max: 24626 },
+    { branch: "Metallurgical and Materials Engineering", min: 36001, max: 38331 }
+  ],
+
+  "EWS": [
+        {branch:  "Artificial Intelligence and Data engineering"   , min:0 ,  max:9792 } ,
+    { branch: "Chemical Engineering", min: 4192, max: 31722 },
+    { branch: "Civil Engineering", min: 5219, max: 43757 },
+    { branch: "Computer Science and Engineering", min: 741, max: 6887 },
+    { branch: "Electrical Engineering", min: 2434, max: 19418 },
+    { branch: "Electronics and Communication Engineering", min: 1417, max: 13880 },
+    { branch: "Mechanical Engineering", min: 3217, max: 28539 },
+    { branch: "Metallurgical and Materials Engineering", min: 6226, max: 40804 }
+  ],
+  
+  "OBC": [
+        {branch:  "Artificial Intelligence and Data engineering"   , min:0 ,  max:11563 } ,
+    { branch: "Chemical Engineering", min: 8119, max: 37971 },
+    { branch: "Civil Engineering", min: 9713, max: 43238 },
+    { branch: "Computer Science and Engineering", min: 1481, max: 8559 },
+    { branch: "Electrical Engineering", min: 5364, max: 21876 },
+    { branch: "Electronics and Communication Engineering", min: 2854, max: 16981 },
+    { branch: "Mechanical Engineering", min: 7338, max: 30366 },
+    { branch: "Metallurgical and Materials Engineering", min: 12053, max: 45052 }
+  ],
+  
+  "SC": [
+        {branch:  "Artificial Intelligence and Data engineering"   , min:0 ,  max:0 } ,
+    { branch: "Chemical Engineering", min: 4684, max: 0 },
+    { branch: "Civil Engineering", min: 5163, max: 117625},
+    { branch: "Computer Science and Engineering", min: 506, max: 0 },
+    { branch: "Electrical Engineering", min: 2690, max: 88298 },
+    { branch: "Electronics and Communication Engineering", min: 1345, max: 0 },
+    { branch: "Mechanical Engineering", min: 4136, max: 108854 },
+    { branch: "Metallurgical and Materials Engineering", min: 6524, max: 127445 }
+  ],
+  
+  "ST": [
+        {branch:  "Artificial Intelligence and Data engineering"   , min:0 ,  max:0 } ,
+    { branch: "Chemical Engineering", min: 0, max: 196781},
+    { branch: "Civil Engineering", min: 0, max: 171944 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical Engineering", min: 0, max: 159100 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 65259 },
+    { branch: "Mechanical Engineering", min: 0, max: 0 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 0 }
+  ]
+};
+  const NITDURData = {
+  classType: ["NIT"],
+  collegeState: ["WEST BENGAL"],
+  
+  "General": [
+    { branch: "Biotechnology", min: 46056, max: 59111 },
+    { branch: "Chemical Engineering", min: 34802, max: 40327 },
+    { branch: "Civil Engineering", min: 41471, max: 46378 },
+    { branch: "Computer Science and Engineering", min: 9602, max: 12049 },
+    { branch: "Electrical Engineering", min: 20106, max: 22384 },
+    { branch: "Electronics and Communication Engineering", min: 14183, max: 17245 },
+    { branch: "Mathematics and Computing", min: 12527, max: 14387 },
+    { branch: "Mechanical Engineering", min: 24435, max: 31932 },
+    { branch: "Metallurgical and Materials Engineering", min: 46976, max: 50304 }
+  ],
+  
+  "EWS": [
+    { branch: "Biotechnology", min: 59752, max: 62331 },
+    { branch: "Chemical Engineering", min: 41623, max: 42280 },
+    { branch: "Civil Engineering", min: 47500, max: 47866 },
+    { branch: "Computer Science and Engineering", min: 12191, max: 12960 },
+    { branch: "Electrical Engineering", min: 23238, max: 24726 },
+    { branch: "Electronics and Communication Engineering", min: 17292, max: 18154 },
+    { branch: "Mathematics and Computing", min: 17159, max: 17915 },
+    { branch: "Mechanical Engineering", min: 32767, max: 36080 },
+    { branch: "Metallurgical and Materials Engineering", min: 53333, max: 53717 }
+  ],
+  
+  "OBC": [
+    { branch: "Biotechnology", min: 59901, max: 66135 },
+    { branch: "Chemical Engineering", min: 41059, max: 48029 },
+    { branch: "Civil Engineering", min: 46441, max: 50153 },
+    { branch: "Computer Science and Engineering", min: 13975, max: 16034 },
+    { branch: "Electrical Engineering", min: 24919, max: 26659 },
+    { branch: "Electronics and Communication Engineering", min: 18964, max: 20565 },
+    { branch: "Mathematics and Computing", min: 17700, max: 17943 },
+    { branch: "Mechanical Engineering", min: 33548, max: 38904 },
+    { branch: "Metallurgical and Materials Engineering", min: 50355, max: 58565 }
+  ],
+  
+  "SC": [
+    { branch: "Biotechnology", min: 181941, max: 184656 },
+    { branch: "Chemical Engineering", min: 137063, max: 137063 },
+    { branch: "Civil Engineering", min: 156415, max: 164827 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical Engineering", min: 97866, max: 103224 },
+    { branch: "Electronics and Communication Engineering", min: 61079, max: 81189 },
+    { branch: "Mathematics and Computing", min: 85688, max: 94799 },
+    { branch: "Mechanical Engineering", min: 116707, max: 134567 },
+    { branch: "Metallurgical and Materials Engineering", min: 173042, max: 173917 }
+  ],
+  
+  "ST": [
+    { branch: "Biotechnology", min: 0, max: 0 },
+    { branch: "Chemical Engineering", min: 194460, max: 194460 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 113428, max: 113428 },
+    { branch: "Mathematics and Computing", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 170524, max: 170524 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 0 }
+  ]
+};
+
+const NITSILData = {
+  classType: ["NIT"],
+  collegeState: ["ASSAM"],
+  
+  "General": [
+    { branch: "Civil Engineering", min: 45790, max: 54767 },
+    { branch: "Computer Science and Engineering", min: 12695, max: 15922 },
+    { branch: "Electrical Engineering", min: 25083, max: 29667 },
+    { branch: "Electronics and Communication Engineering", min: 18883, max: 22218 },
+    { branch: "Electronics and Instrumentation Engineering", min: 19202, max: 26050 },
+    { branch: "Mechanical Engineering", min: 34191, max: 39365 }
+  ],
+  
+  "EWS": [
+    { branch: "Civil Engineering", min: 56040, max: 58223 },
+    { branch: "Computer Science and Engineering", min: 16079, max: 16458 },
+    { branch: "Electrical Engineering", min: 30169, max: 32316 },
+    { branch: "Electronics and Communication Engineering", min: 23277, max: 24212 },
+    { branch: "Electronics and Instrumentation Engineering", min: 27227, max: 29062 },
+    { branch: "Mechanical Engineering", min: 40170, max: 45430 }
+  ],
+  
+  "OBC": [
+    { branch: "Civil Engineering", min: 55786, max: 60080 },
+    { branch: "Computer Science and Engineering", min: 16725, max: 21206 },
+    { branch: "Electrical Engineering", min: 29706, max: 33235 },
+    { branch: "Electronics and Communication Engineering", min: 23422, max: 25770 },
+    { branch: "Electronics and Instrumentation Engineering", min: 26763, max: 30706 },
+    { branch: "Mechanical Engineering", min: 39493, max: 47121 }
+  ],
+  
+  "SC": [
+    { branch: "Civil Engineering", min: 154107, max: 166719 },
+    { branch: "Computer Science and Engineering", min: 61067, max: 67031 },
+    { branch: "Electrical Engineering", min: 106978, max: 122508 },
+    { branch: "Electronics and Communication Engineering", min: 96937, max: 101179 },
+    { branch: "Electronics and Instrumentation Engineering", min: 101316, max: 103331 },
+    { branch: "Mechanical Engineering", min: 120582, max: 140792 }
+  ],
+  
+  "ST": [
+    { branch: "Civil Engineering", min: 143087, max: 197721 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical Engineering", min: 149226, max: 184662 },
+    { branch: "Electronics and Communication Engineering", min: 117270, max: 134033 },
+    { branch: "Electronics and Instrumentation Engineering", min: 134863, max: 147653 },
+    { branch: "Mechanical Engineering", min: 163457, max: 163457 }
+  ]
+};
+  const NITPATData = {
+  classType: ["NIT"],
+  collegeState: ["BIHAR"],
+
+  "General": [
+    { branch: "Artificial Intelligence and Data Science", min: 17439, max: 20046 },
+    { branch: "Computer Science and Engineering", min: 15820, max: 18407 },
+    { branch: "Electronics and Communication Engineering", min: 20617, max: 22887 },
+    { branch: "Electronics (VLSI Design and Technology)", min: 23330, max: 26348 },
+    { branch: "Electrical Engineering", min: 29058, max: 32418 },
+    { branch: "Mechatronics and Automation Engineering", min: 29012, max: 29410 },
+    { branch: "Mechanical Engineering", min: 37812, max: 42029 },
+    { branch: "Civil Engineering", min: 48676, max: 55864 }
+  ],
+
+  "EWS": [
+    { branch: "Artificial Intelligence and Data Science", min: 21878, max: 22633 },
+    { branch: "Computer Science and Engineering", min: 18456, max: 20583 },
+    { branch: "Electronics and Communication Engineering", min: 26748, max: 27823 },
+    { branch: "Electronics (VLSI Design and Technology)", min: 28594, max: 29521 },
+    { branch: "Electrical Engineering", min: 34029, max: 36490 },
+    { branch: "Mechatronics and Automation Engineering", min: 33982, max: 33982 },
+    { branch: "Mechanical Engineering", min: 42909, max: 47507 },
+    { branch: "Civil Engineering", min: 56042, max: 57176 }
+  ],
+
+  "OBC": [
+    { branch: "Artificial Intelligence and Data Science", min: 23069, max: 25188 },
+    { branch: "Computer Science and Engineering", min: 19078, max: 23068 },
+    { branch: "Electronics and Communication Engineering", min: 24754, max: 29131 },
+    { branch: "Electronics (VLSI Design and Technology)", min: 30619, max: 31137 },
+    { branch: "Electrical Engineering", min: 32776, max: 37949 },
+    { branch: "Mechatronics and Automation Engineering", min: 34524, max: 38578 },
+    { branch: "Mechanical Engineering", min: 43901, max: 48753 },
+    { branch: "Civil Engineering", min: 56099, max: 61464 }
+  ],
+
+  "SC": [
+    { branch: "Artificial Intelligence and Data Science", min: 79318, max: 90727 },
+    { branch: "Computer Science and Engineering", min: 76174, max: 83297 },
+    { branch: "Electronics and Communication Engineering", min: 102299, max: 105644 },
+    { branch: "Electronics (VLSI Design and Technology)", min: 116255, max: 125639 },
+    { branch: "Electrical Engineering", min: 121043, max: 131709 },
+    { branch: "Mechanical Engineering", min: 141136, max: 149029 },
+    { branch: "Civil Engineering", min: 163382, max: 175874 }
+  ],
+
+  "ST": [
+    { branch: "Computer Science and Engineering", min: 113672, max: 121267 },
+    { branch: "Electronics and Communication Engineering", min: 158856, max: 158856 },
+    { branch: "Electronics (VLSI Design and Technology)", min: 178109, max: 178109 },
+    { branch: "Electrical Engineering", min: 147468, max: 147468 },
+    { branch: "Mechanical Engineering", min: 185883, max: 225480 },
+    { branch: "Civil Engineering", min: 217595, max: 233548 }
+  ]
+};
+const NITDELData = {
+  classType: ["NIT"],
+  collegeState: ["DELHI"],
+  
+  "General": [
+    { branch: "Aerospace Engineering", min: 15151, max: 15151 },
+    { branch: "Artificial Intelligence and Data Science", min: 3817, max: 7758 },
+    { branch: "Civil Engineering", min: 31479, max: 34303 },
+    { branch: "Computer Science and Engineering", min: 7791, max: 8778 },
+    { branch: "Electrical Engineering", min: 12748, max: 15927 },
+    { branch: "Electronics and Communication Engineering", min: 10290, max: 11679 },
+    { branch: "Mechanical Engineering", min: 21111, max: 26611 },
+    { branch: "VLSI Design and Technology", min: 12057, max: 12363 }
+  ],
+  
+  "EWS": [
+    { branch: "Aerospace Engineering", min: 0, max: 0 },
+    { branch: "Artificial Intelligence and Data Science", min: 10091, max: 10091 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 8973, max: 11480 },
+    { branch: "Electrical Engineering", min: 17374, max: 17374 },
+    { branch: "Electronics and Communication Engineering", min: 16006, max: 16385 },
+    { branch: "Mechanical Engineering", min: 29097, max: 29390 },
+    { branch: "VLSI Design and Technology", min: 0, max: 0 }
+  ],
+  
+  "OBC": [
+    { branch: "Aerospace Engineering", min: 25978, max: 25978 },
+    { branch: "Artificial Intelligence and Data Science", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 37232, max: 38294 },
+    { branch: "Computer Science and Engineering", min: 13041, max: 13825 },
+    { branch: "Electrical Engineering", min: 22313, max: 24288 },
+    { branch: "Electronics and Communication Engineering", min: 17094, max: 17594 },
+    { branch: "Mechanical Engineering", min: 27951, max: 29039 },
+    { branch: "VLSI Design and Technology", min: 21832, max: 21832 }
+  ],
+  
+  "SC": [
+    { branch: "Aerospace Engineering", min: 99949, max: 99949 },
+    { branch: "Artificial Intelligence and Data Science", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 60610, max: 60610 },
+    { branch: "Mechanical Engineering", min: 0, max: 0 },
+    { branch: "VLSI Design and Technology", min: 0, max: 0 }
+  ],
+  
+  "ST": [
+    { branch: "Aerospace Engineering", min: 171713, max: 171713 },
+    { branch: "Artificial Intelligence and Data Science", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 160732, max: 160732 },
+    { branch: "VLSI Design and Technology", min: 0, max: 0 }
+  ]
+};
+
+   const NITJALData = {
+  classType: ["NIT"],
+  collegeState: ["PUNJAB"],
+
+  "General": [
+    { branch: "Biotechnology", min: 52213, max: 58114 },
+    { branch: "Chemical Engineering", min: 33910, max: 41575 },
+    { branch: "Civil Engineering", min: 42520, max: 47442 },
+    { branch: "Computer Science and Engineering", min: 1818, max: 13252 },
+    { branch: "Data Science and Engineering", min: 15132, max: 16249 },
+    { branch: "Electrical Engineering", min: 20451, max: 24102 },
+    { branch: "Electronics and Communication Engineering", min: 16933, max: 19495 },
+    { branch: "Electronics and VLSI Engineering", min: 17635, max: 20619 },
+    { branch: "Industrial and Production Engineering", min: 45921, max: 49011 },
+    { branch: "Information Technology", min: 14530, max: 17144 },
+    { branch: "Instrumentation and Control Engineering", min: 20888, max: 29653 },
+    { branch: "Mathematics and Computing", min: 13737, max: 17489 },
+    { branch: "Mechanical Engineering", min: 31064, max: 35904 },
+    { branch: "Textile Technology", min: 54180, max: 59740 }
+  ],
+
+  "EWS": [
+    { branch: "Biotechnology", min: 60812, max: 61191 },
+    { branch: "Chemical Engineering", min: 43747, max: 45121 },
+    { branch: "Civil Engineering", min: 50957, max: 52101 },
+    { branch: "Computer Science and Engineering", min: 13732, max: 14835 },
+    { branch: "Data Science and Engineering", min: 16637, max: 17045 },
+    { branch: "Electrical Engineering", min: 26420, max: 27330 },
+    { branch: "Electronics and Communication Engineering", min: 19992, max: 20327 },
+    { branch: "Electronics and VLSI Engineering", min: 20988, max: 22426 },
+    { branch: "Industrial and Production Engineering", min: 53031, max: 53131 },
+    { branch: "Information Technology", min: 17168, max: 17641 },
+    { branch: "Instrumentation and Control Engineering", min: 32852, max: 32852 },
+    { branch: "Mathematics and Computing", min: 18718, max: 19157 },
+    { branch: "Mechanical Engineering", min: 36317, max: 37500 },
+    { branch: "Textile Technology", min: 60410, max: 62682 }
+  ],
+
+  "OBC": [
+    { branch: "Biotechnology", min: 61972, max: 66771 },
+    { branch: "Chemical Engineering", min: 42844, max: 48164 },
+    { branch: "Civil Engineering", min: 49053, max: 53516 },
+    { branch: "Computer Science and Engineering", min: 15993, max: 16955 },
+    { branch: "Data Science and Engineering", min: 22011, max: 23180 },
+    { branch: "Electrical Engineering", min: 26141, max: 27565 },
+    { branch: "Electronics and Communication Engineering", min: 21770, max: 23920 },
+    { branch: "Electronics and VLSI Engineering", min: 25046, max: 25328 },
+    { branch: "Industrial and Production Engineering", min: 53937, max: 57397 },
+    { branch: "Information Technology", min: 19116, max: 22211 },
+    { branch: "Instrumentation and Control Engineering", min: 32149, max: 34389 },
+    { branch: "Mathematics and Computing", min: 21474, max: 22734 },
+    { branch: "Mechanical Engineering", min: 37139, max: 39974 },
+    { branch: "Textile Technology", min: 60086, max: 64822 }
+  ],
+
+  "SC": [
+    { branch: "Biotechnology", min: 180008, max: 181463 },
+    { branch: "Chemical Engineering", min: 146271, max: 147635 },
+    { branch: "Civil Engineering", min: 136035, max: 157046 },
+    { branch: "Computer Science and Engineering", min: 46917, max: 60276 },
+    { branch: "Data Science and Engineering", min: 81065, max: 81065 },
+    { branch: "Electrical Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 82462, max: 94431 },
+    { branch: "Electronics and VLSI Engineering", min: 0, max: 0 },
+    { branch: "Industrial and Production Engineering", min: 171685, max: 182594 },
+    { branch: "Information Technology", min: 81267, max: 81267 },
+    { branch: "Instrumentation and Control Engineering", min: 119232, max: 133909 },
+    { branch: "Mathematics and Computing", min: 59114, max: 84738 },
+    { branch: "Mechanical Engineering", min: 133072, max: 137978 },
+    { branch: "Textile Technology", min: 188995, max: 198858 }
+  ],
+
+  "ST": [
+    { branch: "Biotechnology", min: 252717, max: 252717 },
+    { branch: "Chemical Engineering", min: 214768, max: 226763 },
+    { branch: "Civil Engineering", min: 160032, max: 175725 },
+    { branch: "Computer Science and Engineering", min: 82745, max: 110828 },
+    { branch: "Data Science and Engineering", min: 140103, max: 140103 },
+    { branch: "Electrical Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Electronics and VLSI Engineering", min: 0, max: 0 },
+    { branch: "Industrial and Production Engineering", min: 255117, max: 257922 },
+    { branch: "Information Technology", min: 126060, max: 126060 },
+    { branch: "Instrumentation and Control Engineering", min: 230519, max: 233490 },
+    { branch: "Mathematics and Computing", min: 162800, max: 169321 },
+    { branch: "Mechanical Engineering", min: 199738, max: 207283 },
+    { branch: "Textile Technology", min: 257294, max: 274274 }
+  ]
+};
+
+ const NITSURATData = {
+  classType: ["NIT"],
+  collegeState: ["GUJARAT"],
+
+  "General": [
+    { branch: "Artificial Intelligence", min: 10976, max: 12933 },
+    { branch: "Chemical Engineering", min: 27309, max: 38605 },
+    { branch: "Civil Engineering", min: 37917, max: 45526 },
+    { branch: "Computer Science and Engineering", min: 8338, max: 10227 },
+    { branch: "Electrical Engineering", min: 19797, max: 23612 },
+    { branch: "Electronics and Communication Engineering", min: 14136, max: 16723 },
+    { branch: "Electronics and VLSI Engineering", min: 15155, max: 17204 },
+    { branch: "Engineering Physics", min: 30054, max: 35160 },
+    { branch: "Industrial Chemistry", min: 45466, max: 51022 },
+    { branch: "Mathematics and Computing", min: 10991, max: 13234 },
+    { branch: "Mechanical Engineering", min: 25661, max: 30393 }
+  ],
+
+  "EWS": [
+    { branch: "Artificial Intelligence", min: 13791, max: 14268 },
+    { branch: "Chemical Engineering", min: 39945, max: 43226 },
+    { branch: "Civil Engineering", min: 45601, max: 48546 },
+    { branch: "Computer Science and Engineering", min: 10609, max: 12199 },
+    { branch: "Electrical Engineering", min: 25426, max: 26858 },
+    { branch: "Electronics and Communication Engineering", min: 18344, max: 19762 },
+    { branch: "Electronics and VLSI Engineering", min: 21031, max: 22205 },
+    { branch: "Engineering Physics", min: 45676, max: 47601 },
+    { branch: "Industrial Chemistry", min: 52570, max: 52570 },
+    { branch: "Mathematics and Computing", min: 15438, max: 15438 },
+    { branch: "Mechanical Engineering", min: 31318, max: 35333 }
+  ],
+
+  "OBC": [
+    { branch: "Artificial Intelligence", min: 13540, max: 15682 },
+    { branch: "Chemical Engineering", min: 39795, max: 44390 },
+    { branch: "Civil Engineering", min: 47197, max: 53399 },
+    { branch: "Computer Science and Engineering", min: 13621, max: 14608 },
+    { branch: "Electrical Engineering", min: 25405, max: 27098 },
+    { branch: "Electronics and Communication Engineering", min: 17964, max: 21166 },
+    { branch: "Electronics and VLSI Engineering", min: 21563, max: 23601 },
+    { branch: "Engineering Physics", min: 39186, max: 41811 },
+    { branch: "Industrial Chemistry", min: 54131, max: 57136 },
+    { branch: "Mathematics and Computing", min: 16534, max: 16593 },
+    { branch: "Mechanical Engineering", min: 35168, max: 38687 }
+  ],
+
+  "SC": [
+    { branch: "Artificial Intelligence", min: 61045, max: 72223 },
+    { branch: "Chemical Engineering", min: 126260, max: 146989 },
+    { branch: "Civil Engineering", min: 150910, max: 154086 },
+    { branch: "Computer Science and Engineering", min: 52467, max: 52467 },
+    { branch: "Electrical Engineering", min: 99671, max: 106443 },
+    { branch: "Electronics and Communication Engineering", min: 84366, max: 85694 },
+    { branch: "Electronics and VLSI Engineering", min: 101023, max: 101023 },
+    { branch: "Engineering Physics", min: 122936, max: 122936 },
+    { branch: "Industrial Chemistry", min: 165107, max: 165107 },
+    { branch: "Mathematics and Computing", min: 73956, max: 75855 },
+    { branch: "Mechanical Engineering", min: 111274, max: 134609 }
+  ],
+
+  "ST": [
+    { branch: "Artificial Intelligence", min: 0, max: 0 },
+    { branch: "Chemical Engineering", min: 187248, max: 187248 },
+    { branch: "Civil Engineering", min: 176782, max: 176782 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 116618, max: 116618 },
+    { branch: "Electronics and VLSI Engineering", min: 0, max: 0 },
+    { branch: "Engineering Physics", min: 237162, max: 237162 },
+    { branch: "Industrial Chemistry", min: 0, max: 0 },
+    { branch: "Mathematics and Computing", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 181542, max: 196459 }
+  ]
+};
+
+const NITKURData = {
+  classType: ["NIT"],
+  collegeState: ["HARYANA"],
+
+  "General": [
+    { branch: "Artificial Intelligence and Data Science", min: 7071, max: 11008 },
+    { branch: "Artificial Intelligence and Machine Learning", min: 9283, max: 11506 },
+    { branch: "Civil Engineering", min: 16990, max: 40596 },
+    { branch: "Computer Science and Engineering", min: 6255, max: 8589 },
+    { branch: "Electrical Engineering", min: 16435, max: 20546 },
+    { branch: "Electronics and Communication Engineering", min: 12123, max: 14946 },
+    { branch: "Industrial Internet of Things", min: 15470, max: 19975 },
+    { branch: "Information Technology", min: 9192, max: 10816 },
+    { branch: "Mathematics and Computing", min: 11583, max: 12566 },
+    { branch: "Mechanical Engineering", min: 25156, max: 29420 },
+    { branch: "Microelectronics and VLSI Engineering", min: 16411, max: 18949 },
+    { branch: "Production and Industrial Engineering", min: 40192, max: 43230 },
+    { branch: "Robotics and Automation", min: 16316, max: 18044 },
+    { branch: "Sustainable Energy Technologies", min: 37696, max: 44657 }
+  ],
+
+  "EWS": [
+    { branch: "Artificial Intelligence and Data Science", min: 0, max: 0 },
+    { branch: "Artificial Intelligence and Machine Learning", min: 12528, max: 13266 },
+    { branch: "Civil Engineering", min: 43032, max: 44957 },
+    { branch: "Computer Science and Engineering", min: 10485, max: 11341 },
+    { branch: "Electrical Engineering", min: 21069, max: 22843 },
+    { branch: "Electronics and Communication Engineering", min: 15032, max: 15880 },
+    { branch: "Industrial Internet of Things", min: 20513, max: 22920 },
+    { branch: "Information Technology", min: 12737, max: 13498 },
+    { branch: "Mathematics and Computing", min: 14906, max: 15017 },
+    { branch: "Mechanical Engineering", min: 30036, max: 31727 },
+    { branch: "Microelectronics and VLSI Engineering", min: 20704, max: 20818 },
+    { branch: "Production and Industrial Engineering", min: 45281, max: 45281 },
+    { branch: "Robotics and Automation", min: 18884, max: 19656 },
+    { branch: "Sustainable Energy Technologies", min: 45519, max: 45562 }
+  ],
+
+  "OBC": [
+    { branch: "Artificial Intelligence and Data Science", min: 15826, max: 16480 },
+    { branch: "Artificial Intelligence and Machine Learning", min: 12295, max: 14604 },
+    { branch: "Civil Engineering", min: 41855, max: 47099 },
+    { branch: "Computer Science and Engineering", min: 11531, max: 12186 },
+    { branch: "Electrical Engineering", min: 23281, max: 24908 },
+    { branch: "Electronics and Communication Engineering", min: 16447, max: 19922 },
+    { branch: "Industrial Internet of Things", min: 25427, max: 27387 },
+    { branch: "Information Technology", min: 13029, max: 16056 },
+    { branch: "Mathematics and Computing", min: 16497, max: 16497 },
+    { branch: "Mechanical Engineering", min: 29858, max: 33925 },
+    { branch: "Microelectronics and VLSI Engineering", min: 22459, max: 23870 },
+    { branch: "Production and Industrial Engineering", min: 49324, max: 49372 },
+    { branch: "Robotics and Automation", min: 19510, max: 19885 },
+    { branch: "Sustainable Energy Technologies", min: 47735, max: 53241 }
+  ],
+
+  "SC": [
+    { branch: "Artificial Intelligence and Data Science", min: 49539, max: 49539 },
+    { branch: "Artificial Intelligence and Machine Learning", min: 42679, max: 42679 },
+    { branch: "Civil Engineering", min: 127027, max: 132575 },
+    { branch: "Computer Science and Engineering", min: 45150, max: 47074 },
+    { branch: "Electrical Engineering", min: 99866, max: 103154 },
+    { branch: "Electronics and Communication Engineering", min: 60802, max: 60802 },
+    { branch: "Industrial Internet of Things", min: 102067, max: 102592 },
+    { branch: "Information Technology", min: 0, max: 0 },
+    { branch: "Mathematics and Computing", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 111713, max: 115542 },
+    { branch: "Microelectronics and VLSI Engineering", min: 95263, max: 95263 },
+    { branch: "Production and Industrial Engineering", min: 149241, max: 149241 },
+    { branch: "Robotics and Automation", min: 77097, max: 77097 },
+    { branch: "Sustainable Energy Technologies", min: 152207, max: 159909 }
+  ],
+
+  "ST": [
+    { branch: "Artificial Intelligence and Data Science", min: 0, max: 0 },
+    { branch: "Artificial Intelligence and Machine Learning", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 133093, max: 133093 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical Engineering", min: 150955, max: 159317 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Industrial Internet of Things", min: 0, max: 0 },
+    { branch: "Information Technology", min: 0, max: 0 },
+    { branch: "Mathematics and Computing", min: 136697, max: 136697 },
+    { branch: "Mechanical Engineering", min: 180016, max: 182782 },
+    { branch: "Microelectronics and VLSI Engineering", min: 182480, max: 182480 },
+    { branch: "Production and Industrial Engineering", min: 241868, max: 247679 },
+    { branch: "Robotics and Automation", min: 125460, max: 157548 },
+    { branch: "Sustainable Energy Technologies", min: 245810, max: 253832 }
+  ]
+};
+const NITJAMData = {
+  classType: ["NIT"],
+  collegeState: ["JHARKHAND"],
+
+  "General": [
+    { branch: "Civil Engineering", min: 40119, max: 43758 },
+    { branch: "Computer Science and Engineering", min: 7602, max: 10224 },
+    { branch: "Electrical Engineering", min: 17742, max: 21205 },
+    { branch: "Electronics and Communication Engineering", min: 12000, max: 15278 },
+    { branch: "Engineering and Computational Mechanics", min: 22708, max: 23774 },
+    { branch: "Mechanical Engineering", min: 27045, max: 30962 },
+    { branch: "Metallurgical and Materials Engineering", min: 46197, max: 50926 },
+    { branch: "Production and Industrial Engineering", min: 44524, max: 47097 }
+  ],
+
+  "EWS": [
+    { branch: "Civil Engineering", min: 44883, max: 47114 },
+    { branch: "Computer Science and Engineering", min: 10971, max: 12384 },
+    { branch: "Electrical Engineering", min: 22129, max: 22366 },
+    { branch: "Electronics and Communication Engineering", min: 15376, max: 16735 },
+    { branch: "Engineering and Computational Mechanics", min: 28757, max: 28757 },
+    { branch: "Mechanical Engineering", min: 31851, max: 35922 },
+    { branch: "Metallurgical and Materials Engineering", min: 52170, max: 53292 },
+    { branch: "Production and Industrial Engineering", min: 50160, max: 52599 }
+  ],
+
+  "OBC": [
+    { branch: "Civil Engineering", min: 47717, max: 50823 },
+    { branch: "Computer Science and Engineering", min: 11869, max: 12095 },
+    { branch: "Electrical Engineering", min: 24181, max: 25170 },
+    { branch: "Electronics and Communication Engineering", min: 17584, max: 20332 },
+    { branch: "Engineering and Computational Mechanics", min: 30182, max: 31946 },
+    { branch: "Mechanical Engineering", min: 30981, max: 33836 },
+    { branch: "Metallurgical and Materials Engineering", min: 52502, max: 56632 },
+    { branch: "Production and Industrial Engineering", min: 50018, max: 55526 }
+  ],
+
+  "SC": [
+    { branch: "Civil Engineering", min: 146174, max: 156013 },
+    { branch: "Electrical Engineering", min: 93874, max: 93874 },
+    { branch: "Engineering and Computational Mechanics", min: 110615, max: 110615 },
+    { branch: "Mechanical Engineering", min: 127022, max: 129962 },
+    { branch: "Metallurgical and Materials Engineering", min: 142946, max: 163641 },
+    { branch: "Production and Industrial Engineering", min: 178223, max: 187154 }
+  ],
+
+  "ST": [
+    { branch: "Computer Science and Engineering", min: 87558, max: 87558 },
+    { branch: "Engineering and Computational Mechanics", min: 163524, max: 163524 },
+    { branch: "Mechanical Engineering", min: 206611, max: 220375 }
+  ]
+};
+const NITHAMData = {
+  classType: ["NIT"],
+  collegeState: ["HIMACHAL PRADESH"],
+
+  "General": [
+    { branch: "Computer Science and Engineering", min: 12558, max: 14591 },
+    { branch: "Mathematics and Computing", min: 16204, max: 19459 },
+    { branch: "Electronics and Communication Eng.", min: 18068, max: 23004 },
+    { branch: "Engineering Physics", min: 24301, max: 42937 },
+    { branch: "Electrical Engineering", min: 25461, max: 30648 },
+    { branch: "Mechanical Engineering", min: 29520, max: 39279 },
+    { branch: "Chemical Engineering", min: 35319, max: 44630 },
+    { branch: "Civil Engineering", min: 42313, max: 50124 },
+    { branch: "Materials Science and Engineering", min: 47035, max: 55373 }
+  ],
+
+  "EWS": [
+    { branch: "Computer Science and Engineering", min: 15074, max: 15778 },
+    { branch: "Mathematics and Computing", min: 22237, max: 23480 },
+    { branch: "Electronics and Communication Eng.", min: 23149, max: 24464 },
+    { branch: "Electrical Engineering", min: 32398, max: 35678 },
+    { branch: "Mechanical Engineering", min: 39552, max: 43282 },
+    { branch: "Chemical Engineering", min: 45282, max: 46368 },
+    { branch: "Engineering Physics", min: 48241, max: 55179 },
+    { branch: "Civil Engineering", min: 50541, max: 56002 },
+    { branch: "Materials Science and Engineering", min: 55782, max: 55782 }
+  ],
+
+  "OBC": [
+    { branch: "Computer Science and Engineering", min: 17405, max: 19351 },
+    { branch: "Mathematics and Computing", min: 22715, max: 22913 },
+    { branch: "Electronics and Communication Eng.", min: 24718, max: 26062 },
+    { branch: "Electrical Engineering", min: 32109, max: 35894 },
+    { branch: "Mechanical Engineering", min: 40999, max: 42981 },
+    { branch: "Engineering Physics", min: 44958, max: 51253 },
+    { branch: "Chemical Engineering", min: 46983, max: 51300 },
+    { branch: "Civil Engineering", min: 51438, max: 55690 },
+    { branch: "Materials Science and Engineering", min: 57348, max: 61567 }
+  ],
+
+  "SC": [
+    { branch: "Electronics and Communication Eng.", min: 75014, max: 75014 },
+    { branch: "Electrical Engineering", min: 112331, max: 119916 },
+    { branch: "Mechanical Engineering", min: 137040, max: 147508 },
+    { branch: "Engineering Physics", min: 141391, max: 167285 },
+    { branch: "Chemical Engineering", min: 148808, max: 159906 },
+    { branch: "Materials Science and Engineering", min: 154325, max: 163540 },
+    { branch: "Civil Engineering", min: 155278, max: 166516 }
+  ],
+
+  "ST": [
+    { branch: "Electrical Engineering", min: 175696, max: 189138 },
+    { branch: "Mechanical Engineering", min: 209924, max: 217824 },
+    { branch: "Chemical Engineering", min: 224364, max: 224364 },
+    { branch: "Materials Science and Engineering", min: 245269, max: 245269 },
+    { branch: "Engineering Physics", min: 285388, max: 285388 }
+  ]
+};
+const NITRAIData = {
+  classType: ["NIT"],
+  collegeState: ["CHHATTISGARH"],
+
+  "General": [
+    { branch: "Biomedical Engineering", min: 58926, max: 72165 },
+    { branch: "Biotechnology", min: 55719, max: 66914 },
+    { branch: "Chemical Engineering", min: 40773, max: 45529 },
+    { branch: "Civil Engineering", min: 51351, max: 56064 },
+    { branch: "Computer Science and Engineering", min: 11505, max: 17019 },
+    { branch: "Electrical Engineering", min: 25750, max: 29765 },
+    { branch: "Electronics and Communication Engineering", min: 22364, max: 24826 },
+    { branch: "Information Technology", min: 17233, max: 20204 },
+    { branch: "Mechanical Engineering", min: 26426, max: 41076 },
+    { branch: "Metallurgical and Materials Engineering", min: 51347, max: 59468 },
+    { branch: "Mining Engineering", min: 56729, max: 64749 }
+  ],
+
+  "EWS": [
+    { branch: "Biomedical Engineering", min: 73236, max: 74884 },
+    { branch: "Biotechnology", min: 68528, max: 72236 },
+    { branch: "Chemical Engineering", min: 46935, max: 49453 },
+    { branch: "Civil Engineering", min: 56659, max: 58872 },
+    { branch: "Computer Science and Engineering", min: 17257, max: 18523 },
+    { branch: "Electrical Engineering", min: 30057, max: 33779 },
+    { branch: "Electronics and Communication Engineering", min: 25622, max: 26374 },
+    { branch: "Information Technology", min: 21066, max: 21867 },
+    { branch: "Mechanical Engineering", min: 41651, max: 43600 },
+    { branch: "Metallurgical and Materials Engineering", min: 59497, max: 62328 },
+    { branch: "Mining Engineering", min: 66431, max: 69669 }
+  ],
+
+  "OBC": [
+    { branch: "Biomedical Engineering", min: 72721, max: 78320 },
+    { branch: "Biotechnology", min: 67121, max: 73505 },
+    { branch: "Chemical Engineering", min: 50826, max: 52910 },
+    { branch: "Civil Engineering", min: 56413, max: 60450 },
+    { branch: "Computer Science and Engineering", min: 18168, max: 22554 },
+    { branch: "Electrical Engineering", min: 31071, max: 36841 },
+    { branch: "Electronics and Communication Engineering", min: 25893, max: 28672 },
+    { branch: "Information Technology", min: 22625, max: 25762 },
+    { branch: "Mechanical Engineering", min: 41311, max: 48679 },
+    { branch: "Metallurgical and Materials Engineering", min: 62064, max: 66942 },
+    { branch: "Mining Engineering", min: 69666, max: 73797 }
+  ],
+
+  "SC": [
+    { branch: "Biomedical Engineering", min: 202853, max: 215641 },
+    { branch: "Biotechnology", min: 201007, max: 204113 },
+    { branch: "Chemical Engineering", min: 138439, max: 160888 },
+    { branch: "Civil Engineering", min: 154464, max: 176630 },
+    { branch: "Computer Science and Engineering", min: 84068, max: 86511 },
+    { branch: "Electrical Engineering", min: 113270, max: 129901 },
+    { branch: "Electronics and Communication Engineering", min: 88703, max: 88703 },
+    { branch: "Information Technology", min: 89403, max: 98643 },
+    { branch: "Mechanical Engineering", min: 135176, max: 155628 },
+    { branch: "Metallurgical and Materials Engineering", min: 174082, max: 187545 },
+    { branch: "Mining Engineering", min: 174315, max: 198468 }
+  ],
+
+  "ST": [
+    { branch: "Biomedical Engineering", min: 256068, max: 270309 },
+    { branch: "Biotechnology", min: 251880, max: 252645 },
+    { branch: "Chemical Engineering", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 194483, max: 209352 },
+    { branch: "Computer Science and Engineering", min: 117243, max: 117243 },
+    { branch: "Electrical Engineering", min: 180638, max: 183313 },
+    { branch: "Electronics and Communication Engineering", min: 150686, max: 155729 },
+    { branch: "Information Technology", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 204138, max: 209386 },
+    { branch: "Metallurgical and Materials Engineering", min: 233967, max: 233967 },
+    { branch: "Mining Engineering", min: 245921, max: 252104 }
+  ]
+};
+const NITPUDData = {
+  classType: ["NIT"],
+  collegeState: ["PUDUCHERRY"],
+
+  "General": [
+    { branch: "Civil Engineering", min: 40413, max: 62097 },
+    { branch: "Computer Science and Engineering", min: 19967, max: 21794 },
+    { branch: "Electrical and Electronics Engineering", min: 35930, max: 43171 },
+    { branch: "Electronics and Communication Engineering", min: 25248, max: 31341 },
+    { branch: "Mechanical Engineering", min: 42564, max: 46761 }
+  ],
+
+  "EWS": [
+    { branch: "Civil Engineering", min: 73239, max: 74742 },
+    { branch: "Computer Science and Engineering", min: 23197, max: 25763 },
+    { branch: "Electrical and Electronics Engineering", min: 47926, max: 48562 },
+    { branch: "Electronics and Communication Engineering", min: 32587, max: 34571 },
+    { branch: "Mechanical Engineering", min: 56045, max: 56947 }
+  ],
+
+  "OBC": [
+    { branch: "Civil Engineering", min: 63503, max: 65662 },
+    { branch: "Computer Science and Engineering", min: 29842, max: 30526 },
+    { branch: "Electrical and Electronics Engineering", min: 44733, max: 46653 },
+    { branch: "Electronics and Communication Engineering", min: 32561, max: 37600 },
+    { branch: "Mechanical Engineering", min: 46897, max: 48333 }
+  ],
+
+  "SC": [
+    { branch: "Civil Engineering", min: 172452, max: 179157 },
+    { branch: "Computer Science and Engineering", min: 89154, max: 95813 },
+    { branch: "Electrical and Electronics Engineering", min: 138062, max: 144964 },
+    { branch: "Electronics and Communication Engineering", min: 111677, max: 111677 },
+    { branch: "Mechanical Engineering", min: 163074, max: 165175 }
+  ],
+
+  "ST": [
+    { branch: "Civil Engineering", min: 246731, max: 246731 },
+    { branch: "Computer Science and Engineering", min: 91041, max: 91041 },
+    { branch: "Electrical and Electronics Engineering", min: 223814, max: 223814 },
+    { branch: "Electronics and Communication Engineering", min: 165748, max: 185310 },
+    { branch: "Mechanical Engineering", min: 240080, max: 240080 }
+  ]
+};
+const NITANDData = {
+  classType: ["NIT"],
+  collegeState: ["ANDHRA PRADESH"],
+
+  "General": [
+    { branch: "Biotechnology", min: 68337, max: 70297 },
+    { branch: "Chemical Engineering", min: 45591, max: 55972 },
+    { branch: "Civil Engineering", min: 54840, max: 64958 },
+    { branch: "Computer Science and Engineering", min: 18468, max: 22270 },
+    { branch: "Electrical and Electronics Engineering", min: 35218, max: 37858 },
+    { branch: "Electronics and Communication Engineering", min: 22696, max: 30007 },
+    { branch: "Mechanical Engineering", min: 40629, max: 52392 },
+    { branch: "Metallurgical and Materials Engineering", min: 57385, max: 65744 }
+  ],
+
+  "EWS": [
+    { branch: "Biotechnology", min: 72820, max: 72820 },
+    { branch: "Chemical Engineering", min: 58213, max: 58213 },
+    { branch: "Civil Engineering", min: 70631, max: 71081 },
+    { branch: "Computer Science and Engineering", min: 25444, max: 29442 },
+    { branch: "Electrical and Electronics Engineering", min: 41228, max: 46201 },
+    { branch: "Electronics and Communication Engineering", min: 36170, max: 37474 },
+    { branch: "Mechanical Engineering", min: 53099, max: 54920 },
+    { branch: "Metallurgical and Materials Engineering", min: 75663, max: 75663 }
+  ],
+
+  "OBC": [
+    { branch: "Biotechnology", min: 75152, max: 80015 },
+    { branch: "Chemical Engineering", min: 63517, max: 63870 },
+    { branch: "Civil Engineering", min: 65698, max: 67509 },
+    { branch: "Computer Science and Engineering", min: 23588, max: 29452 },
+    { branch: "Electrical and Electronics Engineering", min: 39403, max: 48380 },
+    { branch: "Electronics and Communication Engineering", min: 31632, max: 38557 },
+    { branch: "Mechanical Engineering", min: 53168, max: 60628 },
+    { branch: "Metallurgical and Materials Engineering", min: 74454, max: 79754 }
+  ],
+
+  "SC": [
+    { branch: "Biotechnology", min: 199871, max: 199871 },
+    { branch: "Chemical Engineering", min: 0, max: 0 },
+    { branch: "Civil Engineering", min: 172970, max: 180046 },
+    { branch: "Computer Science and Engineering", min: 86281, max: 86281 },
+    { branch: "Electrical and Electronics Engineering", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engineering", min: 117974, max: 124136 },
+    { branch: "Mechanical Engineering", min: 135178, max: 164207 },
+    { branch: "Metallurgical and Materials Engineering", min: 192294, max: 202691 }
+  ],
+
+  "ST": [
+    { branch: "Biotechnology", min: 264033, max: 264033 },
+    { branch: "Chemical Engineering", min: 239039, max: 239039 },
+    { branch: "Civil Engineering", min: 150298, max: 207679 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical and Electronics Engineering", min: 230622, max: 230622 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 0, max: 0 },
+    { branch: "Metallurgical and Materials Engineering", min: 0, max: 0 }
+  ]
+};
+
+const NITMANData = {
+  classType: ["NIT"],
+  collegeState: ["MANIPUR"],
+
+  "General": [
+    { branch: "Civil Engineering", min: 62450, max: 82991 },
+    { branch: "Computer Science and Engineering", min: 34209, max: 41005 },
+    { branch: "Electrical Engineering", min: 59822, max: 71216 },
+    { branch: "Electronics and Communication Engineering", min: 42838, max: 53934 },
+    { branch: "Mechanical Engineering", min: 66831, max: 75812 }
+  ],
+
+  "EWS": [
+    { branch: "Civil Engineering", min: 95457, max: 95930 },
+    { branch: "Computer Science and Engineering", min: 49599, max: 50767 },
+    { branch: "Electrical Engineering", min: 77666, max: 77749 },
+    { branch: "Electronics and Communication Engineering", min: 64905, max: 65165 },
+    { branch: "Mechanical Engineering", min: 85859, max: 87207 }
+  ],
+
+  "OBC": [
+    { branch: "Civil Engineering", min: 85771, max: 88086 },
+    { branch: "Computer Science and Engineering", min: 43018, max: 53196 },
+    { branch: "Electrical Engineering", min: 72037, max: 75328 },
+    { branch: "Electronics and Communication Engineering", min: 61601, max: 64625 },
+    { branch: "Mechanical Engineering", min: 80048, max: 81285 }
+  ],
+
+  "SC": [
+    { branch: "Civil Engineering", min: 212967, max: 216152 },
+    { branch: "Computer Science and Engineering", min: 110791, max: 154712 },
+    { branch: "Electrical Engineering", min: 178314, max: 187763 },
+    { branch: "Electronics and Communication Engineering", min: 165962, max: 165962 },
+    { branch: "Mechanical Engineering", min: 197240, max: 206430 }
+  ],
+
+  "ST": [
+    { branch: "Civil Engineering", min: 259603, max: 259603 },
+    { branch: "Computer Science and Engineering", min: 193842, max: 224271 },
+    { branch: "Electrical Engineering", min: 298177, max: 298177 },
+    { branch: "Electronics and Communication Engineering", min: 243948, max: 260945 },
+    { branch: "Mechanical Engineering", min: 374942, max: 374942 }
+  ]
+};
+  const NITUTTData = {
+  classType: ["NIT"],
+  collegeState: ["UTTARAKHAND"],
+
+  "General": [
+    { branch: "Civil Engineering", min: 53712, max: 60210 },
+    { branch: "Computer Science and Engineering", min: 22023, max: 25918 },
+    { branch: "Electrical and Electronics Engineering", min: 34515, max: 40975 },
+    { branch: "Electronics and Communication Engineering", min: 29414, max: 32717 },
+    { branch: "Mechanical Engineering", min: 39999, max: 50016 }
+  ],
+
+  "EWS": [
+    { branch: "Civil Engineering", min: 65086, max: 65086 },
+    { branch: "Computer Science and Engineering", min: 27636, max: 27636 },
+    { branch: "Electrical and Electronics Engineering", min: 41918, max: 41918 },
+    { branch: "Electronics and Communication Engineering", min: 33681, max: 35451 },
+    { branch: "Mechanical Engineering", min: 52275, max: 52368 }
+  ],
+
+  "OBC": [
+    { branch: "Civil Engineering", min: 60736, max: 65462 },
+    { branch: "Computer Science and Engineering", min: 26400, max: 30019 },
+    { branch: "Electrical and Electronics Engineering", min: 42195, max: 45111 },
+    { branch: "Electronics and Communication Engineering", min: 34815, max: 36688 },
+    { branch: "Mechanical Engineering", min: 52164, max: 54964 }
+  ],
+
+  "SC": [
+    { branch: "Civil Engineering", min: 168743, max: 177154 },
+    { branch: "Computer Science and Engineering", min: 96442, max: 96717 },
+    { branch: "Electrical and Electronics Engineering", min: 135169, max: 153413 },
+    { branch: "Electronics and Communication Engineering", min: 116845, max: 120437 },
+    { branch: "Mechanical Engineering", min: 152529, max: 152529 }
+  ],
+
+  "ST": [
+    { branch: "Computer Science and Engineering", min: 200170, max: 200170 },
+    { branch: "Electrical and Electronics Engineering", min: 240344, max: 240344 },
+    { branch: "Electronics and Communication Engineering", min: 218317, max: 218317 },
+    { branch: "Mechanical Engineering", min: 240853, max: 240853 }
+  ]
+};
+  const NITAGAData = {
+  classType: ["NIT"],
+  collegeState: ["TRIPURA"],
+
+  "General": [
+    { branch: "Computer Science and Engineering", min: 22116, max: 26132 },
+    { branch: "Electronics and Communication Engineering", min: 28787, max: 31543 },
+    { branch: "Electrical Engineering", min: 32514, max: 40983 },
+    { branch: "Electronics and Instrumentation Engineering", min: 38104, max: 42765 },
+    { branch: "Mechanical Engineering", min: 47184, max: 51405 },
+    { branch: "Chemical Engineering", min: 53039, max: 58459 },
+    { branch: "Civil Engineering", min: 56559, max: 67153 },
+    { branch: "Production Engineering", min: 61920, max: 73429 },
+    { branch: "Biotechnology and Biochemical Engineering", min: 62847, max: 78218 }
+  ],
+
+  "EWS": [
+    { branch: "Computer Science and Engineering", min: 26605, max: 28304 },
+    { branch: "Electronics and Communication Engineering", min: 31570, max: 35331 },
+    { branch: "Electrical Engineering", min: 40988, max: 45411 },
+    { branch: "Electronics and Instrumentation Engineering", min: 45754, max: 46429 },
+    { branch: "Mechanical Engineering", min: 54841, max: 57610 },
+    { branch: "Chemical Engineering", min: 66612, max: 70330 },
+    { branch: "Civil Engineering", min: 72148, max: 73981 },
+    { branch: "Production Engineering", min: 76884, max: 80001 },
+    { branch: "Biotechnology and Biochemical Engineering", min: 84206, max: 86926 },
+    { branch: "Computational Mathematics (Dual Degree)", min: 40299, max: 42145 },
+    { branch: "Engineering Physics (Dual Degree)", min: 79776, max: 79776 }
+  ],
+
+  "OBC": [
+    { branch: "Computer Science and Engineering", min: 27145, max: 30546 },
+    { branch: "Electronics and Communication Engineering", min: 32763, max: 37369 },
+    { branch: "Electrical Engineering", min: 44112, max: 48384 },
+    { branch: "Electronics and Instrumentation Engineering", min: 43403, max: 50454 },
+    { branch: "Mechanical Engineering", min: 51857, max: 58391 },
+    { branch: "Chemical Engineering", min: 58585, max: 63179 },
+    { branch: "Civil Engineering", min: 68069, max: 70275 },
+    { branch: "Production Engineering", min: 73803, max: 79597 },
+    { branch: "Biotechnology and Biochemical Engineering", min: 80683, max: 84037 }
+  ],
+
+  "SC": [
+    { branch: "Computer Science and Engineering", min: 90103, max: 103169 },
+    { branch: "Electronics and Communication Engineering", min: 112698, max: 118559 },
+    { branch: "Electrical Engineering", min: 132677, max: 140686 },
+    { branch: "Electronics and Instrumentation Engineering", min: 126373, max: 146848 },
+    { branch: "Mechanical Engineering", min: 158398, max: 172567 },
+    { branch: "Chemical Engineering", min: 176655, max: 195261 },
+    { branch: "Civil Engineering", min: 166343, max: 185006 },
+    { branch: "Production Engineering", min: 187295, max: 187295 },
+    { branch: "Biotechnology and Biochemical Engineering", min: 216984, max: 216984 }
+  ],
+
+  "ST": [
+    { branch: "Computer Science and Engineering", min: 97313, max: 153949 },
+    { branch: "Electronics and Communication Engineering", min: 165159, max: 220355 },
+    { branch: "Electrical Engineering", min: 195723, max: 205784 },
+    { branch: "Electronics and Instrumentation Engineering", min: 267894, max: 268293 },
+    { branch: "Mechanical Engineering", min: 243743, max: 246497 },
+    { branch: "Chemical Engineering", min: 289388, max: 295528 },
+    { branch: "Civil Engineering", min: 251977, max: 251977 },
+    { branch: "Production Engineering", min: 371268, max: 379748 },
+    { branch: "Biotechnology and Biochemical Engineering", min: 327598, max: 347081 },
+    { branch: "Computational Mathematics (Dual Degree)", min: 188211, max: 274585 }
+  ]
+};
+const NITBHOData = {
+  classType: ["NIT"],
+  collegeState: ["MADHYA PRADESH"],
+
+  "General": [
+    { branch: "Computer Science and Engineering", min: 7347, max: 10586 },
+    { branch: "Electronics and Communication Engineering", min: 14562, max: 16479 },
+    { branch: "Electrical Engineering", min: 17815, max: 23401 },
+    { branch: "Mechanical Engineering", min: 29663, max: 31813 },
+    { branch: "Energy and Electrical Vehicle Engineering", min: 30404, max: 31890 },
+    { branch: "Chemical Engineering", min: 30198, max: 37572 },
+    { branch: "Civil Engineering", min: 35723, max: 46373 },
+    { branch: "Materials Science and Metallurgical Engineering", min: 46443, max: 50119 }
+  ],
+
+  "EWS": [
+    { branch: "Computer Science and Engineering", min: 10627, max: 12654 },
+    { branch: "Electronics and Communication Engineering", min: 16841, max: 19046 },
+    { branch: "Electrical Engineering", min: 23451, max: 25771 },
+    { branch: "Mechanical Engineering", min: 34109, max: 39093 },
+    { branch: "Energy and Electrical Vehicle Engineering", min: 32670, max: 32670 },
+    { branch: "Chemical Engineering", min: 40547, max: 43209 },
+    { branch: "Civil Engineering", min: 46547, max: 49678 },
+    { branch: "Materials Science and Metallurgical Engineering", min: 51264, max: 53530 }
+  ],
+
+  "OBC": [
+    { branch: "Computer Science and Engineering", min: 12070, max: 12872 },
+    { branch: "Electronics and Communication Engineering", min: 21598, max: 22203 },
+    { branch: "Electrical Engineering", min: 25331, max: 27979 },
+    { branch: "Mechanical Engineering", min: 32844, max: 38377 },
+    { branch: "Energy and Electrical Vehicle Engineering", min: 32179, max: 35995 },
+    { branch: "Chemical Engineering", min: 40534, max: 41447 },
+    { branch: "Civil Engineering", min: 48380, max: 53188 },
+    { branch: "Materials Science and Metallurgical Engineering", min: 50508, max: 56981 }
+  ],
+
+  "SC": [
+    { branch: "Computer Science and Engineering", min: 53632, max: 57514 },
+    { branch: "Electronics and Communication Engineering", min: 77002, max: 77002 },
+    { branch: "Electrical Engineering", min: 90781, max: 106425 },
+    { branch: "Mechanical Engineering", min: 131722, max: 137289 },
+    { branch: "Energy and Electrical Vehicle Engineering", min: 133547, max: 133547 },
+    { branch: "Chemical Engineering", min: 131311, max: 131311 },
+    { branch: "Civil Engineering", min: 148884, max: 152419 },
+    { branch: "Materials Science and Metallurgical Engineering", min: 166790, max: 182471 }
+  ],
+
+  "ST": [
+    { branch: "Computer Science and Engineering", min: 63523, max: 63523 },
+    { branch: "Electronics and Communication Engineering", min: 0, max: 0 },
+    { branch: "Electrical Engineering", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 188375, max: 188375 },
+    { branch: "Energy and Electrical Vehicle Engineering", min: 0, max: 0 },
+    { branch: "Chemical Engineering", min: 218903, max: 218903 },
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Materials Science and Metallurgical Engineering", min: 0, max: 0 }
+  ]
+};
+const NITMEGData = {
+  classType: ["NIT"],
+  collegeState: ["MEGHALAYA"],
+
+  "General": [
+    { branch: "Civil Engineering", min: 55272, max: 64044 },
+    { branch: "Computer Science and Engineering", min: 24448, max: 32258 },
+    { branch: "Electrical and Electronics Engg", min: 45311, max: 49362 },
+    { branch: "Electronics and Communication Engg", min: 38323, max: 42851 },
+    { branch: "Mechanical Engineering", min: 56496, max: 57792 }
+  ],
+
+  "EWS": [
+    { branch: "Civil Engineering", min: 74383, max: 74383 },
+    { branch: "Computer Science and Engineering", min: 37466, max: 37466 },
+    { branch: "Electrical and Electronics Engg", min: 49662, max: 50145 },
+    { branch: "Electronics and Communication Engg", min: 48659, max: 48659 },
+    { branch: "Mechanical Engineering", min: 64691, max: 64691 }
+  ],
+
+  "OBC": [
+    { branch: "Civil Engineering", min: 65903, max: 71400 },
+    { branch: "Computer Science and Engineering", min: 35937, max: 36793 },
+    { branch: "Electrical and Electronics Engg", min: 50475, max: 51887 },
+    { branch: "Electronics and Communication Engg", min: 43140, max: 44548 },
+    { branch: "Mechanical Engineering", min: 59057, max: 60726 }
+  ],
+
+  "SC": [
+    { branch: "Civil Engineering", min: 190088, max: 201364 },
+    { branch: "Computer Science and Engineering", min: 0, max: 0 },
+    { branch: "Electrical and Electronics Engg", min: 158551, max: 169959 },
+    { branch: "Electronics and Communication Engg", min: 134122, max: 134122 },
+    { branch: "Mechanical Engineering", min: 177866, max: 179171 }
+  ],
+
+  "ST": [
+    { branch: "Civil Engineering", min: 0, max: 0 },
+    { branch: "Computer Science and Engineering", min: 176923, max: 176923 },
+    { branch: "Electrical and Electronics Engg", min: 0, max: 0 },
+    { branch: "Electronics and Communication Engg", min: 228563, max: 228563 },
+    { branch: "Mechanical Engineering", min: 256643, max: 259800 }
+  ]
+};
+const NITSIKData = {
+  classType: ["NIT"],
+  collegeState: ["SIKKIM"],
+
+  "General": [
+    { branch: "Art. Intel. & ML", min: 14792, max: 38858 },
+    { branch: "Civil Engineering", min: 60284, max: 72894 },
+    { branch: "Computer Science and Engineering", min: 27176, max: 30684 },
+    { branch: "Electrical and Electronics Engg", min: 40693, max: 50534 },
+    { branch: "Electronics and Communication Engg", min: 42034, max: 46296 },
+    { branch: "Mechanical Engineering", min: 51281, max: 59837 }
+  ],
+
+  "EWS": [],
+
+  "OBC": [
+    { branch: "Art. Intel. & ML", min: 41523, max: 42422 },
+    { branch: "Civil Engineering", min: 73640, max: 74371 },
+    { branch: "Computer Science and Engineering", min: 34386, max: 35399 },
+    { branch: "Electrical and Electronics Engg", min: 50678, max: 53978 },
+    { branch: "Electronics and Communication Engg", min: 46567, max: 46641 },
+    { branch: "Mechanical Engineering", min: 63088, max: 65317 }
+  ],
+
+  "SC": [
+    { branch: "Art. Intel. & ML", min: 138195, max: 138195 },
+    { branch: "Civil Engineering", min: 202085, max: 203540 },
+    { branch: "Computer Science and Engineering", min: 116425, max: 141100 },
+    { branch: "Electrical and Electronics Engg", min: 181759, max: 182389 },
+    { branch: "Electronics and Communication Engg", min: 152341, max: 152341 },
+    { branch: "Mechanical Engineering", min: 192875, max: 195030 }
+  ],
+
+  "ST": [
+    { branch: "Electrical and Electronics Engg", min: 230577, max: 230577 }
+  ]
+};
+  const NITARUData = {
+  classType: ["NIT"],
+  collegeState: ["ARUNACHAL PRADESH"],
+
+  "General": [
+    { branch: "Biosciences and Bioengineering", min: 70944, max: 79886 },
+    { branch: "Civil Engineering", min: 65713, max: 75908 },
+    { branch: "Computer Science and Engineering", min: 35415, max: 41713 },
+    { branch: "Electrical Engineering", min: 53573, max: 64520 },
+    { branch: "Electronics and Communication Engg", min: 42269, max: 52458 },
+    { branch: "Mechanical Engineering", min: 64686, max: 71123 }
+  ],
+
+  "EWS": [
+    { branch: "Biosciences and Bioengineering", min: 90474, max: 90474 },
+    { branch: "Civil Engineering", min: 84062, max: 87262 },
+    { branch: "Computer Science and Engineering", min: 47060, max: 49757 },
+    { branch: "Electrical Engineering", min: 66735, max: 66822 },
+    { branch: "Electronics and Communication Engg", min: 53870, max: 57001 },
+    { branch: "Mechanical Engineering", min: 71451, max: 74136 }
+  ],
+
+  "OBC": [
+    { branch: "Biosciences and Bioengineering", min: 92825, max: 93928 },
+    { branch: "Civil Engineering", min: 80128, max: 82069 },
+    { branch: "Computer Science and Engineering", min: 44230, max: 45405 },
+    { branch: "Electrical Engineering", min: 65901, max: 67778 },
+    { branch: "Electronics and Communication Engg", min: 53890, max: 56055 },
+    { branch: "Mechanical Engineering", min: 71995, max: 77100 }
+  ],
+
+  "SC": [
+    { branch: "Biosciences and Bioengineering", min: 229709, max: 229709 },
+    { branch: "Civil Engineering", min: 201830, max: 213222 },
+    { branch: "Computer Science and Engineering", min: 125896, max: 153269 },
+    { branch: "Electrical Engineering", min: 159362, max: 159362 },
+    { branch: "Electronics and Communication Engg", min: 164279, max: 167801 },
+    { branch: "Mechanical Engineering", min: 194687, max: 194687 }
+  ],
+
+  "ST": [
+    { branch: "Biosciences and Bioengineering", min: 417363, max: 417363 },
+    { branch: "Civil Engineering", min: 272766, max: 296700 },
+    { branch: "Computer Science and Engineering", min: 202692, max: 218077 },
+    { branch: "Electrical Engineering", min: 324133, max: 349213 },
+    { branch: "Electronics and Communication Engg", min: 303841, max: 304134 },
+    { branch: "Mechanical Engineering", min: 383045, max: 383832 }
+  ]
+};
+  const NITMIZData = {
+  classType: ["NIT"],
+  collegeState: ["MIZORAM"],
+
+  "General": [
+    { branch: "Biosciences and Bioengineering", min: 46141, max: 47863 },
+    { branch: "Civil Engineering", min: 56353, max: 60759 },
+    { branch: "Computer Science and Engineering", min: 25150, max: 30206 },
+    { branch: "Electrical Engineering", min: 46272, max: 50280 },
+    { branch: "Electronics and Communication Engg", min: 37722, max: 40889 },
+    { branch: "Mechanical Engineering", min: 52026, max: 57163 }
+  ],
+
+  "EWS": [
+    { branch: "Biosciences and Bioengineering", min: 50410, max: 50410 },
+    { branch: "Civil Engineering", min: 61578, max: 63934 },
+    { branch: "Computer Science and Engineering", min: 33458, max: 34651 },
+    { branch: "Electrical Engineering", min: 52906, max: 55307 },
+    { branch: "Electronics and Communication Engg", min: 43336, max: 45041 },
+    { branch: "Mechanical Engineering", min: 58823, max: 61280 }
+  ],
+
+  "OBC": [
+    { branch: "Biosciences and Bioengineering", min: 53634, max: 53634 },
+    { branch: "Civil Engineering", min: 64645, max: 69970 },
+    { branch: "Computer Science and Engineering", min: 36715, max: 38116 },
+    { branch: "Electrical Engineering", min: 57904, max: 58172 },
+    { branch: "Electronics and Communication Engg", min: 48937, max: 52367 },
+    { branch: "Mechanical Engineering", min: 62453, max: 66100 }
+  ],
+
+  "SC": [
+    { branch: "Biosciences and Bioengineering", min: 111452, max: 111452 },
+    { branch: "Civil Engineering", min: 80979, max: 89255 },
+    { branch: "Computer Science and Engineering", min: 45785, max: 54407 },
+    { branch: "Electrical Engineering", min: 71141, max: 77242 },
+    { branch: "Electronics and Communication Engg", min: 64147, max: 65636 },
+    { branch: "Mechanical Engineering", min: 81848, max: 84560 }
+  ],
+
+  "ST": [
+    { branch: "Biosciences and Bioengineering", min: 417363, max: 417363 },
+    { branch: "Civil Engineering", min: 272766, max: 296700 },
+    { branch: "Computer Science and Engineering", min: 202692, max: 218077 },
+    { branch: "Electrical Engineering", min: 324133, max: 349213 },
+    { branch: "Electronics and Communication Engg", min: 303841, max: 304134 },
+    { branch: "Mechanical Engineering", min: 383045, max: 383832 }
+  ]
+};
+const NITNAGALANDData = {
+  classType: ["NIT"],
+  collegeState: ["NAGALAND"],
+
+  "General": [
+    { branch: "Civil Engineering", min: 68677, max: 78243 },
+    { branch: "Computer Science and Engineering", min: 34185, max: 41829 },
+    { branch: "Electronics and Communication Engg", min: 43241, max: 49129 },
+    { branch: "Electrical and Electronics Engg", min: 47913, max: 56499 },
+    { branch: "Mechanical Engineering", min: 59714, max: 72061 }
+  ],
+
+  "EWS": [
+    { branch: "Civil Engineering", min: 85558, max: 85558 },
+    { branch: "Computer Science and Engineering", min: 48972, max: 48972 },
+    { branch: "Electronics and Communication Engg", min: 56903, max: 57165 },
+    { branch: "Electrical and Electronics Engg", min: 59345, max: 66103 },
+    { branch: "Mechanical Engineering", min: 73676, max: 76060 }
+  ],
+
+  "OBC": [
+    { branch: "Civil Engineering", min: 81226, max: 85750 },
+    { branch: "Computer Science and Engineering", min: 44463, max: 46194 },
+    { branch: "Electronics and Communication Engg", min: 52934, max: 55811 },
+    { branch: "Electrical and Electronics Engg", min: 59665, max: 63335 },
+    { branch: "Mechanical Engineering", min: 71221, max: 78479 }
+  ],
+
+  "SC": [
+    { branch: "Civil Engineering", min: 173511, max: 219597 },
+    { branch: "Computer Science and Engineering", min: 111320, max: 138075 },
+    { branch: "Electronics and Communication Engg", min: 147576, max: 156372 },
+    { branch: "Electrical and Electronics Engg", min: 167576, max: 167576 },
+    { branch: "Mechanical Engineering", min: 184511, max: 200593 }
+  ],
+
+  "ST": [
+    { branch: "Civil Engineering", min: 288307, max: 355093 },
+    { branch: "Computer Science and Engineering", min: 201170, max: 228966 },
+    { branch: "Electronics and Communication Engg", min: 285497, max: 285497 },
+    { branch: "Electrical and Electronics Engg", min: 0, max: 0 },
+    { branch: "Mechanical Engineering", min: 382348, max: 410499 }
+  ]
+};
+
+const NITGOAData = {
+  classType: ["NIT"],
+  collegeState: ["GOA"],
+
+  "General": [
+    { branch: "Civil Engineering", min: 45781, max: 50133 },
+    { branch: "Computer Science and Engineering", min: 10461, max: 15998 },
+    { branch: "Electrical and Electronics Engg", min: 28848, max: 32549 },
+    { branch: "Electronics and Communication Engg", min: 19890, max: 23908 },
+    { branch: "Mechanical Engineering", min: 37946, max: 43534 }
+  ],
+
+  "EWS": [
+    { branch: "Civil Engineering", min: 53526, max: 54406 },
+    { branch: "Computer Science and Engineering", min: 16738, max: 17355 },
+    { branch: "Electrical and Electronics Engg", min: 34185, max: 34509 },
+    { branch: "Electronics and Communication Engg", min: 25488, max: 25686 },
+    { branch: "Mechanical Engineering", min: 46271, max: 46399 }
+  ],
+
+  "OBC": [
+    { branch: "Civil Engineering", min: 51221, max: 55609 },
+    { branch: "Computer Science and Engineering", min: 17743, max: 18882 },
+    { branch: "Electrical and Electronics Engg", min: 34107, max: 35508 },
+    { branch: "Electronics and Communication Engg", min: 25299, max: 26365 },
+    { branch: "Mechanical Engineering", min: 44521, max: 47525 }
+  ],
+
+  "SC": [
+    { branch: "Civil Engineering", min: 153093, max: 162261 },
+    { branch: "Computer Science and Engineering", min: 66904, max: 70001 },
+    { branch: "Electrical and Electronics Engg", min: 112101, max: 114674 },
+    { branch: "Electronics and Communication Engg", min: 86450, max: 90280 },
+    { branch: "Mechanical Engineering", min: 133507, max: 146607 }
+  ],
+
+  "ST": [
+    { branch: "Civil Engineering", min: 226227, max: 230787 },
+    { branch: "Computer Science and Engineering", min: 95572, max: 100788 },
+    { branch: "Electrical and Electronics Engg", min: 161862, max: 167909 },
+    { branch: "Electronics and Communication Engg", min: 125134, max: 130104 },
+    { branch: "Mechanical Engineering", min: 184511, max: 192842 }
+  ]
+};
+
+
+
+function matchesSelectedClass(collegeData){
+
+    if(selectedClass === "ALL"){
+
+        return true;
+
+    }
+
+    return collegeData.classType.includes(selectedClass);
+
+}
+
+
+  function xxx(collegeData){
+
+    if(STATE === "ALL"){
+
+        return true;
+
+    }
+
+    return collegeData.collegeState.includes(STATE);
+
+}
+
+
+
+  
+    function displayResults() {
+        if (isNaN(raank)) {
+            document.write('<h1 style="color: white">No rank data found. Please go back and enter your rank.</h1>');
+            return;
+        }
+
+        document.write(`<h1 style="color: white">Results for Rank: ${raank} (${category} Category)</h1><hr>`);
+
+        // Use the selected category array; if it's empty or doesn't exist, it falls back to an empty list safely
+        const currentMSITList = msitData[category] || [];
+        const currentCCETList = ccetData[category] || [];
+        const currentBITList = BITData[category] || [];
+        const currentDTUList = DTUData[category] || [];
+        const currentNITSRIList = NITSRIData[category] || [];
+        const currentNITTRIList = NITTRIData[category] || [];
+        const currentNITROUList = NITROUData[category] || [];
+        const currentNITSURList = NITSURData[category] || [];
+        const currentNITCALList = NITCALData[category] || [];    
+        const currentNITWARList = NITWARData[category] || [];
+        const currentNITALLList = NITALLData[category] || [];
+        const currentNITNAGList = NITNAGData[category] || [];
+        const currentNITJAIList = NITJAIData[category] || [];
+        const currentNITDURList = NITDURData[category] || [];
+        const currentNITSILList = NITSILData[category] || [];
+        const currentNITPATList = NITPATData[category] || [];
+        const currentNITDELList = NITDELData[category] || [];
+        const currentNITJALList = NITJALData[category] || [];
+        const currentNITSURATList = NITSURATData[category] || [];
+        const currentNITKURList = NITKURData[category] || [];
+        const currentNITJAMList = NITJAMData[category] || [];
+        const currentNITHAMList = NITHAMData[category] || [];
+        const currentNITRAIList = NITRAIData[category] || [];
+        const currentNITPUDList = NITPUDData[category] || [];
+        const currentNITANDList = NITANDData[category] || [];
+        const currentNITAGAList = NITAGAData[category] || [];
+        const currentNITUTTList = NITUTTData[category] || [];
+        const currentNITMANList = NITMANData[category] || [];
+        const currentNITBHOList = NITBHOData[category] || [];
+        const currentNITMEGList = NITMEGData[category] || [];
+        const currentNITSIKList = NITSIKData[category] || [];
+        const currentNITARUList = NITARUData[category] || [];
+        const currentNITMIZList = NITMIZData[category] || [];
+        const currentNITNAGALANDList = NITNAGALANDData[category] || [];
+        const currentNITGOAList = NITGOAData[category] || [];
+    
+  
+
+      
+        // --- SECTION 1: MSIT ---
+      if (xxx(msitData)){
+      if(matchesSelectedClass(msitData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #2ecc71; padding-bottom: 5px;">MSIT(Delhi H.S. & spot round)</h2>');
+        const eligibleMSIT = currentMSITList.filter(item => raank < item.max);
+
+        if (eligibleMSIT.length > 0) {
+            document.write('<h3 style="background: #2ecc71; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in MSIT:</h3>');
+            eligibleMSIT.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in MSIT for this rank under ${category} category.</i></p>`);
+        }}}
+
+        document.write("<br>");
+
+        // --- SECTION 2: CCET ---
+            if (xxx(ccetData)){
+      if(matchesSelectedClass(ccetData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #3498db; padding-bottom: 5px;">CCET(Other State & spot round)</h2>');
+        const eligibleCCET = currentCCETList.filter(item => raank < item.max);
+
+        if (eligibleCCET.length > 0) {
+            document.write('<h3 style="background: #3498db; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in CCET:</h3>');
+            eligibleCCET.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in CCET for this rank under ${category} category.</i></p>`);
+        }}}
+
+        document.write("<br>");
+
+        // --- SECTION 3: BIT PATNA ---
+            if (xxx(BITData)){
+      if(matchesSelectedClass(BITData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #FF0000; padding-bottom: 5px;">Birla Institute of Technology, Patna(O.S. & spot round)</h2>');
+        const eligibleBIT = currentBITList.filter(item => raank < item.max);
+
+        if (eligibleBIT.length > 0) {
+            document.write('<h3 style="background: #FF0000; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in BIT Patna:</h3>');
+            eligibleBIT.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in BIT Patna for this rank under ${category} category.</i></p>`);
+        }}}
+
+        document.write("<br>");
+
+        // --- SECTION 4: DTU ---
+            if (xxx(DTUData)){
+      if(matchesSelectedClass(DTUData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #F6BE00; padding-bottom: 5px;">DTU(H.S. & Upgradation round)</h2>');
+        const eligibleDTU = currentDTUList.filter(item => raank < item.max);
+
+        if (eligibleDTU.length > 0) {
+            document.write('<h3 style="background: #F6BE00; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in DTU:</h3>');
+            eligibleDTU.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in DTU for this rank under ${category} category.</i></p>`);
+        }}}
+
+document.write("<br>");
+
+        // --- SECTION 6: NIT SRI ---
+            if (xxx(NITSRIData)){
+      if(matchesSelectedClass(NITSRIData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Srinagar(Other State & spot round)</h2>');
+        const eligibleNITSRI = currentNITSRIList.filter(item => raank < item.max);
+
+        if (eligibleNITSRI.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Srinagar:</h3>');
+            eligibleNITSRI.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Srinagar for this rank under ${category} category.</i></p>`);
+        }}}
+
+      document.write("<br>");
+
+        // --- SECTION 7: NIT TRI ---
+            if (xxx(NITTRIData)){
+      if(matchesSelectedClass(NITTRIData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Trichy(Other State & spot round)</h2>');
+        const eligibleNITTRI = currentNITTRIList.filter(item => raank < item.max);
+
+        if (eligibleNITTRI.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Trichy:</h3>');
+            eligibleNITTRI.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Trichy for this rank under ${category} category.</i></p>`);
+        }}}
+
+document.write("<br>");
+
+        // --- SECTION 8: NIT ROU---
+            if (xxx(NITROUData)){
+      if(matchesSelectedClass(NITROUData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Rourkela(Other State & spot round)</h2>');
+        const eligibleNITROU = currentNITROUList.filter(item => raank < item.max);
+
+        if (eligibleNITROU.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Rourkela:</h3>');
+            eligibleNITROU.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Rourkela for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 9: NIT SUR---
+            if (xxx(NITSURData)){
+      if(matchesSelectedClass(NITSURData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Surthakal(Other State & spot round)</h2>');
+        const eligibleNITSUR = currentNITSURList.filter(item => raank < item.max);
+
+        if (eligibleNITSUR.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Surthakal:</h3>');
+            eligibleNITSUR.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Surthakal for this rank under ${category} category.</i></p>`);
+        }}}
+
+      document.write("<br>");
+
+        // --- SECTION 10: NIT CAL---
+            if (xxx(NITCALData)){
+      if(matchesSelectedClass(NITCALData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Calicut (Other State & spot round)</h2>');
+        const eligibleNITCAL = currentNITCALList.filter(item => raank < item.max);
+
+        if (eligibleNITCAL.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Calicut:</h3>');
+            eligibleNITCAL.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Calicut for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 11: NIT WAR---
+            if (xxx(NITWARData)){
+      if(matchesSelectedClass(NITWARData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Warangal(Other State & spot round)</h2>');
+        const eligibleNITWAR = currentNITWARList.filter(item => raank < item.max);
+
+        if (eligibleNITWAR.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Warangal:</h3>');
+            eligibleNITWAR.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Warangal for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 12: NIT ALL---
+            if (xxx(NITALLData)){
+      if(matchesSelectedClass(NITALLData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">MNIT Allahabad(Other State & spot round)</h2>');
+        const eligibleNITALL = currentNITALLList.filter(item => raank < item.max);
+
+        if (eligibleNITALL.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in MNIT Allahabad:</h3>');
+            eligibleNITALL.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in MNIT Allahabad for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 13: NIT NAG---
+            if (xxx(NITNAGData)){
+      if(matchesSelectedClass(NITNAGData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">VNIT Nagpur (Other State & spot round)</h2>');
+        const eligibleNITNAG = currentNITNAGList.filter(item => raank < item.max);
+
+        if (eligibleNITNAG.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in VNIT Nagpur:</h3>');
+            eligibleNITNAG.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in VNIT Nagpur for this rank under ${category} category.</i></p>`);
+        }}}
+            document.write("<br>");
+
+        // --- SECTION 14: NIT JAI---
+            if (xxx(NITJAIData)){
+      if(matchesSelectedClass(NITJAIData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">MNIT Jaipur (Other State & spot round)</h2>');
+        const eligibleNITJAI = currentNITJAIList.filter(item => raank < item.max);
+
+        if (eligibleNITJAI.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in MNIT Jaipur:</h3>');
+            eligibleNITJAI.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in MNIT jaipur for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 16: NIT DUR---
+            if (xxx(NITDURData)){
+      if(matchesSelectedClass(NITDURData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Durgapur (Other State & spot round)</h2>');
+        const eligibleNITDUR = currentNITDURList.filter(item => raank < item.max);
+
+        if (eligibleNITDUR.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Durgapur:</h3>');
+            eligibleNITDUR.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Durgapur for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 15: NIT SIL---
+            if (xxx(NITSILData)){
+      if(matchesSelectedClass(NITSILData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Silchar (Other State & spot round)</h2>');
+        const eligibleNITSIL = currentNITSILList.filter(item => raank < item.max);
+
+        if (eligibleNITSIL.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT  Silchar:</h3>');
+            eligibleNITSIL.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT  Silchar for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 17: NIT PAT---
+            if (xxx(NITPATData)){
+      if(matchesSelectedClass(NITPATData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Patna (Other State & spot round)</h2>');
+        const eligibleNITPAT = currentNITPATList.filter(item => raank < item.max);
+
+        if (eligibleNITPAT.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Patna :</h3>');
+            eligibleNITPAT.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Patna for this rank under ${category} category.</i></p>`);
+        }}}
+
+      document.write("<br>");
+
+        // --- SECTION 18: NIT DEL---
+            if (xxx(NITDELData)){
+      if(matchesSelectedClass(NITDELData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Delhi (Other State & spot round)</h2>');
+        const eligibleNITDEL = currentNITDELList.filter(item => raank < item.max);
+
+        if (eligibleNITDEL.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Delhi :</h3>');
+            eligibleNITDEL.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Delhi for this rank under ${category} category.</i></p>`);
+        }}}
+
+
+      document.write("<br>");
+
+        // --- SECTION 19: NIT JAL---
+            if (xxx(NITJALData)){
+      if(matchesSelectedClass(NITJALData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Jalandhar (Other State & spot round)</h2>');
+        const eligibleNITJAL = currentNITJALList.filter(item => raank < item.max);
+
+        if (eligibleNITJAL.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT jalandhar :</h3>');
+            eligibleNITJAL.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Jalandhar for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 20: NIT SURAT---
+            if (xxx(NITSURATData)){
+      if(matchesSelectedClass(NITSURATData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Surat (Other State & spot round)</h2>');
+        const eligibleNITSURAT = currentNITSURATList.filter(item => raank < item.max);
+
+        if (eligibleNITSURAT.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Surat :</h3>');
+            eligibleNITSURAT.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Surat for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 21: NIT KUR---
+            if (xxx(NITKURData)){
+      if(matchesSelectedClass(NITKURData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT kurukshetra (Other State & spot round)</h2>');
+        const eligibleNITKUR = currentNITKURList.filter(item => raank < item.max);
+
+        if (eligibleNITKUR.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT  kurukshetra :</h3>');
+            eligibleNITKUR.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT  Kurukshetra for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 22: NIT JAM---
+            if (xxx(NITJAMData)){
+      if(matchesSelectedClass(NITJAMData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NITJamsehdpur (Other State & spot round)</h2>');
+        const eligibleNITJAM = currentNITJAMList.filter(item => raank < item.max);
+
+        if (eligibleNITJAM.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT  Jamshedpur :</h3>');
+            eligibleNITJAM.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT  Jamshedpur for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 22: NIT HAM--- I LOVE YOU 
+            if (xxx(NITHAMData)){
+      if(matchesSelectedClass(NITHAMData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Hamirpur (Other State & spot round)</h2>');
+        const eligibleNITHAM = currentNITHAMList.filter(item => raank < item.max);
+
+        if (eligibleNITHAM.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT  Hamirpur :</h3>');
+            eligibleNITHAM.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT  Hamirpur for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 22: NIT RAI---
+            if (xxx(NITRAIData)){
+      if(matchesSelectedClass(NITRAIData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Raipur (Other State & spot round)</h2>');
+        const eligibleNITRAI = currentNITRAIList.filter(item => raank < item.max);
+
+        if (eligibleNITRAI.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT  Raipur :</h3>');
+            eligibleNITRAI.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT  Raipur for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 22: NIT PUD---
+            if (xxx(NITPUDData)){
+      if(matchesSelectedClass(NITPUDData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Puducherry (Other State & spot round)</h2>');
+        const eligibleNITPUD = currentNITPUDList.filter(item => raank < item.max);
+
+        if (eligibleNITPUD.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT  Puducherry :</h3>');
+            eligibleNITPUD.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT   Puducherry for this rank under ${category} category.</i></p>`);
+        }}}
+            document.write("<br>");
+
+        // --- SECTION 22: NIT AND--- I LOVE YOU 
+            if (xxx(NITANDData)){
+      if(matchesSelectedClass(NITANDData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Andhra Pradesh (Other State & spot round)</h2>');
+        const eligibleNITAND = currentNITANDList.filter(item => raank < item.max);
+
+        if (eligibleNITAND.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT  Andhra Pradesh :</h3>');
+            eligibleNITAND.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT  Andhra Pradesh for this rank under ${category} category.</i></p>`);
+        }}}
+
+      document.write("<br>");
+
+        // --- SECTION 22: NIT UTT--- I LOVE YOU 
+            if (xxx(NITUTTData)){
+      if(matchesSelectedClass(NITUTTData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Uttarakhand (Other State & spot round)</h2>');
+        const eligibleNITUTT = currentNITUTTList.filter(item => raank < item.max);
+
+        if (eligibleNITUTT.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT  Uttarakhand :</h3>');
+            eligibleNITUTT.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT  Uttarakhand for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 22: NIT AGA--- I LOVE YOU 
+            if (xxx(NITAGAData)){
+      if(matchesSelectedClass(NITAGAData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Agartala (Other State & spot round)</h2>');
+        const eligibleNITAGA = currentNITAGAList.filter(item => raank < item.max);
+
+        if (eligibleNITAGA.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT  Agartala :</h3>');
+            eligibleNITAGA.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT  Agartala for this rank under ${category} category.</i></p>`);
+        }}}
+      document.write("<br>");
+
+        // --- SECTION 22: NIT MAN--- I LOVE YOU 
+            if (xxx(NITMANData)){
+      if(matchesSelectedClass(NITMANData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Manipur (Other State & spot round)</h2>');
+        const eligibleNITMAN = currentNITMANList.filter(item => raank < item.max);
+
+        if (eligibleNITMAN.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT  Manipur :</h3>');
+            eligibleNITMAN.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT  Manipur for this rank under ${category} category.</i></p>`);
+        }}}
+document.write("<br>");
+
+        // --- SECTION 22: NIT BHO---
+            if (xxx(NITBHOData)){
+      if(matchesSelectedClass(NITBHOData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">MANIT Bhopal (Other State & spot round)</h2>');
+        const eligibleNITBHO = currentNITBHOList.filter(item => raank < item.max);
+
+        if (eligibleNITBHO.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in MANIT  Bhopal :</h3>');
+            eligibleNITBHO.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in MANIT   Bhopal for this rank under ${category} category.</i></p>`);
+        }}}
+
+document.write("<br>");
+
+        // --- SECTION 6: NIT MEG ---
+            if (xxx(NITMEGData)){
+      if(matchesSelectedClass(NITMEGData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Meghalaya (Other State & spot round)</h2>');
+        const eligibleNITMEG = currentNITMEGList.filter(item => raank < item.max);
+
+        if (eligibleNITMEG.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Meghalaya:</h3>');
+            eligibleNITMEG.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Meghalaya  for this rank under ${category} category.</i></p>`);
+        }}}
+
+
+      document.write("<br>");
+
+        // --- SECTION 6: NIT SIKKIM ---
+            if (xxx(NITSIKData)){
+      if(matchesSelectedClass(NITSIKData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Sikkim(Other State & spot round)</h2>');
+        const eligibleNITSIK = currentNITSIKList.filter(item => raank < item.max);
+
+        if (eligibleNITSIK.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Sikkim:</h3>');
+            eligibleNITSIK.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Sikkim for this rank under ${category} category.</i></p>`);
+        }}}
+
+
+      document.write("<br>");
+
+        // --- SECTION 6: NIT ARU ---
+            if (xxx(NITARUData)){
+      if(matchesSelectedClass(NITARUData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Arunachal(Other State & spot round)</h2>');
+        const eligibleNITARU = currentNITARUList.filter(item => raank < item.max);
+
+        if (eligibleNITARU.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Arunachal:</h3>');
+            eligibleNITARU.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Arunachal for this rank under ${category} category.</i></p>`);
+        }}}
+
+
+      document.write("<br>");
+
+        // --- SECTION 6: NIT miz ---
+            if (xxx(NITMIZData)){
+      if(matchesSelectedClass(NITMIZData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Mizoram(Other State & spot round)</h2>');
+        const eligibleNITMIZ = currentNITMIZList.filter(item => raank < item.max);
+
+        if (eligibleNITMIZ.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Mizoram:</h3>');
+            eligibleNITMIZ.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Mizoram for this rank under ${category} category.</i></p>`);
+        }}}
+
+
+
+
+      document.write("<br>");
+
+        // --- SECTION 6: NIT NAGALAND ---
+            if (xxx(NITNAGALANDData)){
+      if(matchesSelectedClass(NITNAGALANDData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Nagaland(Other State & spot round)</h2>');
+        const eligibleNITNAGALAND = currentNITNAGALANDList.filter(item => raank < item.max);
+
+        if (eligibleNITNAGALAND.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Nagaland:</h3>');
+            eligibleNITNAGALAND.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Nagaland for this rank under ${category} category.</i></p>`);
+        }}}
+
+
+
+
+      document.write("<br>");
+
+        // --- SECTION 6: NIT GOA ---
+            if (xxx(NITGOAData)){
+      if(matchesSelectedClass(NITGOAData)){
+        document.write('<h2 style="color: white; border-bottom: 2px solid #8A2BE2; padding-bottom: 5px;">NIT Goa(Other State & spot round)</h2>');
+        const eligibleNITGOA = currentNITGOAList.filter(item => raank < item.max);
+
+        if (eligibleNITGOA.length > 0) {
+            document.write('<h3 style="background: #8A2BE2; color: white; padding: 8px; border-radius: 5px;">Eligible Branches in NIT Goa:</h3>');
+            eligibleNITGOA.forEach(item => {
+                document.write(`<p style="color: white">✅ ${item.branch} (Cutoff: ${item.max})</p>`);
+            });
+        } else {
+            document.write(`<p style="color: #e74c3c;"><i>No branches available in NIT Goa for this rank under ${category} category.</i></p>`);
+        }}}
+
+
+      
+      
+        // --- Global Footer Message ---
+        if (eligibleMSIT.length === 0 && eligibleCCET.length === 0 && eligibleBIT.length === 0 && eligibleDTU.length === 0  && eligibleNITSRI.length === 0   && eligibleNITTRI.length === 0 && eligibleNITROU.length === 0  && eligibleNITSUR.length === 0  && eligibleNITWAR.length === 0 && eligibleNITCAL.length === 0 && eligibleNITNAG.length === 0 && eligibleNITALL.length === 0 && eligibleNITJAI.length === 0   && eligibleNITALL.length === 0   && eligibleNITSIL.length === 0 && eligibleNITPAT.length === 0   && eligibleNITDEL.length === 0  && eligibleNITJAL.length === 0 && eligibleNITSURAT.length === 0  && eligibleNITKUR.length === 0 && eligibleNITJAM.length === 0  && eligibleNITRAI.length === 0 && eligibleNITPUD.length === 0  && eligibleNITHAM.length === 0   && eligibleNITAND.length === 0   && eligibleNITAGA.length === 0  && eligibleNITMAN.length === 0  && eligibleNITUTT.length === 0   && eligibleNITMEG.length === 0  && eligibleNITSIK.length === 0  && eligibleNITARU.length === 0   && eligibleNITMIZ.length === 0   && eligibleNITNAGALAND.length === 0   && eligibleNITGOA.length === 0    ){
+            document.write('<div style="margin-top:20px; text-align:center;">');
+            document.write('<h2 style="color: #e74c3c;">&otimes; We are deeply sorry..</h2>');
+            document.write('<p style="color: #7f8c8d; font-style: italic;">Unfortunately, your rank does not meet the requirements for any branches in these colleges under this category. Keep pushing forward!</p>');
+            document.write('</div>');
+        }
+    }
+
+    // Run the execution
+    displayResults();
+  
+</script>
+</body>
+</html>
+
+
+
